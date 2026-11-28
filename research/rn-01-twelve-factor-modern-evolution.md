@@ -41,7 +41,7 @@ How should the agency structure backend services and deployment artifacts to max
 
 ## 4. Evaluation for Our Agency Context
 
-- **Relevance to a 1–3 Person Agency:**
+- **Relevance to a 20-Member Agency:**
   - Essential: Following Factor 3 (Config) and Factor 6 (Stateless) ensures client software can run seamlessly across Docker, AWS ECS, GCP Cloud Run, Heroku, or Fly.io without costly rewrites.
 - **Trade-offs & Heavyweight Pitfalls:**
   - Avoid complex service meshes (Istio/Linkerd) for early-stage client MVPs that can run comfortably on a single container or PaaS.

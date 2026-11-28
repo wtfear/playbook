@@ -23,12 +23,12 @@ Establishes proposed standards for code readability, automated formatting, stati
 
 ## 2. Proposed Scope
 - Automated code formatting (e.g., Prettier, Black, Biome) and strict static linting rules enforced via pre-commit and CI.
-- Static type checking (e.g., TypeScript strict mode, mypy, Go vet) with zero unchecked `any` exceptions in production code.
+- Static type checking (e.g., TypeScript strict mode, mypy, Go vet); minimize `any` usage; any unavoidable exception (e.g., untyped third-party SDK boundaries or time-boxed spikes) requires an explicit inline lint waiver with a brief reason.
 - Pull request (PR) author responsibilities: self-review, concise descriptions, screenshots/recordings for UI changes, and linked issue tickets.
 - Pull request sizing guidelines (target: < 400 lines of diff to ensure thorough reviewer comprehension).
 - Code reviewer responsibilities: checking architectural alignment, edge-case coverage, test quality, and providing constructive, actionable feedback.
-- Approval and merge rules: when two or more engineers are assigned to a project, at least one approved peer review is required before merging into default branches.
-- **Solo-Engineer Fallback:** [Pending Founder Decision — see [`../open-questions.md`](../open-questions.md) and [`../01-engineering-governance/roles-and-ownership.md`](../01-engineering-governance/roles-and-ownership.md)]. When a project is staffed by a single engineer, merge blocking must not halt delivery; solo projects operate under an approved fallback protocol (e.g., green automated CI checks combined with an explicit author self-review checklist, or asynchronous founder review) so delivery is never paralyzed.
+- Approval and merge rules: across our 20-member engineering team, standard peer code review (two-person rule: at least one approved peer review before merging into default branches) is practical and expected on multi-engineer squads.
+- **Solo-Engineer Micro-Engagement Fallback:** [Pending Founder Decision — see [`../open-questions.md`](../open-questions.md) and [`../01-engineering-governance/roles-and-ownership.md`](../01-engineering-governance/roles-and-ownership.md)]. For rare single-engineer micro-engagements where no second squad member is assigned, merge blocking must not halt delivery; such engagements operate under an approved fallback protocol (e.g., green automated CI checks combined with an explicit author self-review checklist, or asynchronous peer/founder review) so delivery is never paralyzed.
 
 ## 3. Applicability
 Applies to all code committed to agency repositories or client deliverables.

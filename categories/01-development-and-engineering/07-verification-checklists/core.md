@@ -1,0 +1,365 @@
+---
+title: "Core Verification Checklist (CORE)"
+document_type: checklist
+category: "01-development-and-engineering"
+status: proposed
+owner: null
+last_reviewed: null
+related_documents:
+  - "./README.md"
+  - "../03-delivery-lifecycle/README.md"
+  - "../04-engineering-standards/README.md"
+  - "../01-engineering-governance/project-risk-and-tailoring.md"
+---
+
+# Core Verification Checklist (`CORE`)
+
+> [!NOTE]
+> **Candidate Practice / Proposed Scaffolding (DRAFT):** All `M` / `C` / `O` tags are **proposals** for founder review. Not approved policy until `status: approved`.
+
+> [!IMPORTANT]
+> **The playbook owns the rule; this checklist only verifies it. If they disagree, fix the checklist.**
+
+**Applies to:** Every engineering project, tailored by risk tier (`01-engineering-governance/project-risk-and-tailoring.md`). Copy this file into the project alongside the active [`modules/`](./README.md#4-flag-registry-global-non-colliding) and [`types/`](./README.md#5-file-inventory-stage-1).
+
+### Core Profile Flags
+- [ ] **MIGRATION** - replaces or migrates an existing live system (`CORE-REQ.17`, `CORE-HST.10`, `CORE-TST.11`, `CORE-RLS.11`)
+- [ ] **PII** - collects or stores personal data (`CORE-REQ.18`, `CORE-MNT.07`)
+- [ ] **INTEGRATIONS** - uses third-party APIs or services (`CORE-HST.01`, plus `MOD-INT`)
+
+---
+
+## 1. Requirements and Scope (`CORE-REQ`)
+
+Verifies that business goals, roles, explicit in/out-of-scope lists, testable requirements, NFRs, acceptance criteria, data sensitivity, third-party dependencies, constraints, assumptions, and change rules are agreed before build begins. Prevents scope creep, late rework, and UAT disputes.
+
+**Source playbooks:** [`02-discovery-and-requirements.md`](../03-delivery-lifecycle/02-discovery-and-requirements.md) (Sec 2), [`01-technical-intake-and-handoff.md`](../03-delivery-lifecycle/01-technical-intake-and-handoff.md) (Sec 2), [`validation-across-lifecycle.md`](../04-engineering-standards/validation-across-lifecycle.md) (Sec 1).
+
+- [ ] **M** `CORE-REQ.01` Business goal and success measures written in plain language
+- [ ] **M** `CORE-REQ.02` Users and roles identified, with their main journeys
+- [ ] **M** `CORE-REQ.03` Scope written as in-scope and out-of-scope lists, agreed with the client
+- [ ] **M** `CORE-REQ.04` Functional requirements listed as individual, testable items
+- [ ] **M** `CORE-REQ.05` Non-functional requirements stated: performance, security, accessibility, browser and device support, availability, SEO, languages
+- [ ] **M** `CORE-REQ.06` Acceptance criteria written for each major feature
+- [ ] **M** `CORE-REQ.07` Data to be collected or stored listed, with its sensitivity (personal, financial, confidential)
+- [ ] **M** `CORE-REQ.08` Third-party services and integrations the project needs listed
+- [ ] **M** `CORE-REQ.09` Content inventory: what content exists, who supplies it, and by when
+- [ ] **M** `CORE-REQ.10` Client-side dependencies listed (assets, access, approvals, content) with dates
+- [ ] **M** `CORE-REQ.11` Constraints recorded: budget, deadline, existing systems, hosting rules, brand rules
+- [ ] **M** `CORE-REQ.12` Assumptions written down and confirmed with the client; unconfirmed ones logged as risks
+- [ ] **M** `CORE-REQ.13` Priorities set (must / should / could) so cuts can be made when time runs short
+- [ ] **M** `CORE-REQ.14` Requirements reviewed with the client before the build, using wireframes or a prototype where helpful (early validation)
+- [ ] **M** `CORE-REQ.15` Change handling agreed: how new requests are recorded and who decides (Project Delivery owns the process)
+- [ ] **M** `CORE-REQ.16` "Definition of done" agreed for the project
+- [ ] **C:MIGRATION** `CORE-REQ.17` Existing site audited: URLs, content, integrations, traffic, ranking pages, forms, and what must be preserved
+- [ ] **C:PII** `CORE-REQ.18` Privacy and legal needs identified early; Legal decides the rules (consent, retention, cross-border data)
+- [ ] **O** `CORE-REQ.19` Each requirement traceable to the test that proves it
+- [ ] **O** `CORE-REQ.20` Competitor or reference sites reviewed for expected features
+- [ ] **O** `CORE-REQ.21` Success measures have a baseline (current traffic, conversion, load time) to compare against
+
+---
+
+## 2. Feasibility, Estimation and Planning Inputs (`CORE-EST`)
+
+Verifies that technical risks are surfaced, unknowns are spiked, effort estimates are given as ranges with assumptions, API limits and running costs are handed to Finance/Sales, and skills/milestones are mapped. Prevents underpriced fixed-fee builds and mid-project surprises.
+
+**Source playbooks:** [`05-feasibility-estimation-and-planning.md`](../03-delivery-lifecycle/05-feasibility-estimation-and-planning.md) (Sec 2), [`prototypes-and-proofs-of-concept.md`](../05-engagement-patterns/prototypes-and-proofs-of-concept.md) (Sec 2).
+
+- [ ] **M** `CORE-EST.01` Technical risks and unknowns listed
+- [ ] **M** `CORE-EST.02` Uncertain parts proven with a small spike or prototype before committing
+- [ ] **M** `CORE-EST.03` Effort estimated as a range with stated assumptions, not a single number
+- [ ] **M** `CORE-EST.04` Third-party limits checked: API quotas, rate limits, plan restrictions, pricing
+- [ ] **M** `CORE-EST.05` Skills needed identified and gaps named (People and Operations handle staffing)
+- [ ] **M** `CORE-EST.06` Running costs of infrastructure and services estimated and passed to Finance and Sales
+- [ ] **M** `CORE-EST.07` Work split into milestones with technical dependencies visible
+- [ ] **O** `CORE-EST.08` Build-vs-buy compared for large components (CMS, auth, search, payments)
+- [ ] **O** `CORE-EST.09` Estimate compared with actuals from a similar past project
+
+---
+
+## 3. Architecture and System Design (`CORE-ARC`)
+
+Verifies right-sized architecture, recorded stack rationale, rendering/hosting choices, component boundaries, data model, auth approach, third-party failure boundaries, environments, client maintainability, and data export routes. Prevents premature over-engineering and vendor lock-in.
+
+**Source playbooks:** [`architecture-and-technical-decisions.md`](../04-engineering-standards/architecture-and-technical-decisions.md) (Sec 2), [`system-architecture-styles-and-patterns.md`](../04-engineering-standards/system-architecture-styles-and-patterns.md) (Sec 2), [`04-experience-and-solution-design.md`](../03-delivery-lifecycle/04-experience-and-solution-design.md) (Sec 2).
+
+- [ ] **M** `CORE-ARC.01` Architecture is the simplest one that meets the requirements, with a one-line reason (right-sized)
+- [ ] **M** `CORE-ARC.02` Technology stack chosen and the reasons recorded in a decision note
+- [ ] **M** `CORE-ARC.03` Rendering approach chosen (static, server-rendered, client-rendered, or mixed), with SEO and performance effects considered
+- [ ] **M** `CORE-ARC.04` Hosting approach chosen and documented
+- [ ] **M** `CORE-ARC.05` Major components and their responsibilities described
+- [ ] **M** `CORE-ARC.06` Data model drafted and reviewed against the requirements
+- [ ] **M** `CORE-ARC.07` Authentication and authorization approach decided, if any
+- [ ] **M** `CORE-ARC.08` Third-party boundaries defined: what happens when each service is slow or down
+- [ ] **M** `CORE-ARC.09` Environments planned (development, staging, production)
+- [ ] **M** `CORE-ARC.10` The client's ability to maintain the result considered (skills, platform popularity, documentation)
+- [ ] **M** `CORE-ARC.11` Vendor lock-in and data export routes noted
+- [ ] **O** `CORE-ARC.12` Simple architecture diagram
+- [ ] **O** `CORE-ARC.13` Lightweight design review by a second person before the build
+- [ ] **O** `CORE-ARC.14` Reuse of an existing reference architecture or starter project
+- [ ] **O** `CORE-ARC.15` Expected growth noted, with the point where the design would need to change
+
+---
+
+## 4. Security (`CORE-SEC`)
+
+Verifies HTTPS enforcement, OWASP Top 10 review, parameterized queries, output encoding, security headers, secure cookie attributes, secret hygiene, CVE scanning, access restriction, production hardening, stack-trace suppression, SSRF consideration, PII protection, and pre-launch security tests. *(Feature-specific CSRF and upload security live in `MOD-AUTH` and `MOD-UPL`.)*
+
+**Source playbooks:** [`security-and-privacy-engineering.md`](../04-engineering-standards/security-and-privacy-engineering.md) (Sec 2–5), [`environments-configuration-and-secrets.md`](../04-engineering-standards/environments-configuration-and-secrets.md) (Sec 2), [`dependencies-and-software-supply-chain.md`](../04-engineering-standards/dependencies-and-software-supply-chain.md) (Sec 2).
+
+- [ ] **M** `CORE-SEC.01` Whole site served over HTTPS; HTTP redirects to HTTPS - [criteria](./criteria/core-sec.md#core-sec01)
+- [ ] **M** `CORE-SEC.02` Reviewed against the current OWASP Top 10 risk categories, noting how each is handled or why it does not apply - [criteria](./criteria/core-sec.md#core-sec02)
+- [ ] **M** `CORE-SEC.03` Database queries parameterised; no SQL built by string concatenation - [criteria](./criteria/core-sec.md#core-sec03)
+- [ ] **M** `CORE-SEC.04` Output encoded to prevent cross-site scripting; user-supplied HTML sanitised if allowed at all - [criteria](./criteria/core-sec.md#core-sec04)
+- [ ] **M** `CORE-SEC.05` Security headers set (content security policy where feasible, content-type sniffing off, clickjacking protection, referrer policy) - [criteria](./criteria/core-sec.md#core-sec05)
+- [ ] **M** `CORE-SEC.06` Cookies marked Secure and, where possible, HttpOnly, with a SameSite value - [criteria](./criteria/core-sec.md#core-sec06)
+- [ ] **M** `CORE-SEC.07` Secrets kept out of the repository and client code; any leaked secret rotated - [criteria](./criteria/core-sec.md#core-sec07)
+- [ ] **M** `CORE-SEC.08` Dependencies scanned for known vulnerabilities; critical ones fixed before launch - [criteria](./criteria/core-sec.md#core-sec08)
+- [ ] **M** `CORE-SEC.09` Admin, database, and server access restricted; unused accounts, ports, and services closed - [criteria](./criteria/core-sec.md#core-sec09)
+- [ ] **M** `CORE-SEC.10` Default credentials, sample data, debug mode, and test endpoints removed from production - [criteria](./criteria/core-sec.md#core-sec10)
+- [ ] **M** `CORE-SEC.11` Error messages and stack traces hidden from users - [criteria](./criteria/core-sec.md#core-sec11)
+- [ ] **M** `CORE-SEC.12` Server-side request forgery (SSRF) considered wherever the server fetches user-supplied URLs - [criteria](./criteria/core-sec.md#core-sec12)
+- [ ] **M** `CORE-SEC.13` Personal data minimised and protected in transit and at rest - [criteria](./criteria/core-sec.md#core-sec13)
+- [ ] **M** `CORE-SEC.14` Basic security testing done before launch (authentication, forms, access control, headers) - [criteria](./criteria/core-sec.md#core-sec14)
+- [ ] **O** `CORE-SEC.15` Automated security scanning in the build pipeline (dependencies, secrets, static analysis) - [criteria](./criteria/core-sec.md#core-sec15)
+- [ ] **O** `CORE-SEC.16` WAF or CDN-level protection, and bot protection on public forms - [criteria](./criteria/core-sec.md#core-sec16)
+- [ ] **O** `CORE-SEC.17` Threat-model session: list assets, attackers, and abuse cases - [criteria](./criteria/core-sec.md#core-sec17)
+- [ ] **O** `CORE-SEC.18` Vulnerability reporting contact (security.txt) - [criteria](./criteria/core-sec.md#core-sec18)
+- [ ] **O** `CORE-SEC.19` Subresource integrity for third-party scripts - [criteria](./criteria/core-sec.md#core-sec19)
+- [ ] **O** `CORE-SEC.20` Independent penetration test for high-risk projects - [criteria](./criteria/core-sec.md#core-sec20)
+
+---
+
+## 5. Input Validation (`CORE-VAL`)
+
+Verifies that all untrusted input channels are identified, validated server-side with allow-lists, protected against injection, path traversal, open redirects, and spam/abuse, and normalized cleanly. Prevents injection exploits, spam floods, and silent validation bypasses.
+
+**Source playbooks:** [`validation-across-lifecycle.md`](../04-engineering-standards/validation-across-lifecycle.md) (Sec 2–5), [`security-and-privacy-engineering.md`](../04-engineering-standards/security-and-privacy-engineering.md) (Sec 2).
+
+- [ ] **M** `CORE-VAL.01` Every input channel identified (forms, URL parameters, headers, cookies, uploads, API bodies, webhooks, imports)
+- [ ] **M** `CORE-VAL.02` Server-side validation on every input: type, length, format, allowed values, using allow-lists where possible
+- [ ] **M** `CORE-VAL.03` Client-side validation treated as a convenience only
+- [ ] **M** `CORE-VAL.04` Validation failures return clear messages without exposing internals
+- [ ] **M** `CORE-VAL.05` Spam and abuse controls on public forms (honeypot, rate limit, CAPTCHA, or similar)
+- [ ] **M** `CORE-VAL.06` User values never concatenated into SQL, shell commands, file paths, or HTML
+- [ ] **M** `CORE-VAL.07` User-supplied file names and paths cannot escape the intended folder (path traversal)
+- [ ] **M** `CORE-VAL.08` Redirect targets taken from user input restricted to approved destinations (open redirect)
+- [ ] **M** `CORE-VAL.09` Inputs normalised (trimmed, Unicode handled, email and phone checks allow valid international formats)
+- [ ] **O** `CORE-VAL.10` Shared schema validation used on both front end and back end
+- [ ] **O** `CORE-VAL.11` Rich text or Markdown handled with a vetted sanitiser
+- [ ] **O** `CORE-VAL.12` Negative-case or fuzz tests for key forms
+
+---
+
+## 6. Error Handling and Reliability (`CORE-REL`)
+
+Verifies friendly error pages, secret-free diagnostic logging, safe form failure handling, third-party degradation behavior, bounded backoff retries, idempotent mutations, and background job dead-letter visibility. Prevents silent data loss, retry storms, and double-executed side effects.
+
+**Source playbooks:** [`reliability-and-resilience.md`](../04-engineering-standards/reliability-and-resilience.md) (Sec 2–4), [`observability-and-operational-readiness.md`](../04-engineering-standards/observability-and-operational-readiness.md) (Sec 2).
+
+- [ ] **M** `CORE-REL.01` Friendly 404 and 500 pages; no raw errors shown
+- [ ] **M** `CORE-REL.02` Errors logged with enough context to diagnose, and no secrets
+- [ ] **M** `CORE-REL.03` Form submissions fail safely: the user sees what happened and data is not silently lost
+- [ ] **M** `CORE-REL.04` Behaviour defined for when a third-party service is down (retry, queue, degrade, or message)
+- [ ] **M** `CORE-REL.05` Retries use backoff and a limit; no infinite loops
+- [ ] **M** `CORE-REL.06` Operations that can repeat (payments, webhooks, emails) are safe to repeat (idempotent)
+- [ ] **M** `CORE-REL.07` Background jobs have failure handling and visibility (alert or dead-letter queue)
+- [ ] **O** `CORE-REL.08` Maintenance-mode page
+- [ ] **O** `CORE-REL.09` Fallbacks or circuit breakers for key dependencies
+- [ ] **O** `CORE-REL.10` Failure drill in staging (switch off a dependency and observe)
+- [ ] **O** `CORE-REL.11` Reduced-function behaviour when offline
+
+---
+
+## 7. Domain, DNS, SSL and Hosting (`CORE-HST`)
+
+Verifies recorded account ownership, MFA-protected registrar/DNS custody, documented DNS records, auto-renewing TLS, canonical HTTPS routing, email DNS records, expiry tracking, hosting sizing/region, and migration TTL cutover. Prevents expired certificates, hijacked domains, and unbudgeted hosting custody.
+
+**Source playbooks:** [`cloud-and-platform-engineering.md`](../02-service-specialties/cloud-and-platform-engineering.md) (Sec 2), [`api-and-integration-engineering.md`](../04-engineering-standards/api-and-integration-engineering.md) (Sec 2), [`open-questions.md`](../open-questions.md) (`ENG-Q02`, `ENG-Q09`).
+
+- [ ] **M** `CORE-HST.01` Ownership recorded for the domain, DNS, hosting, and each third-party account (client-owned or agency-owned)
+- [ ] **M** `CORE-HST.02` Registrar and DNS logins held by the right owner, with strong passwords and MFA
+- [ ] **M** `CORE-HST.03` DNS records documented (A, AAAA, CNAME, MX, TXT)
+- [ ] **M** `CORE-HST.04` TLS certificate valid and auto-renewing, with an alert if renewal fails
+- [ ] **M** `CORE-HST.05` HTTP to HTTPS redirect and one canonical host
+- [ ] **M** `CORE-HST.06` Email-related DNS records correct if the domain sends or receives email
+- [ ] **M** `CORE-HST.07` Domain and certificate expiry dates tracked
+- [ ] **M** `CORE-HST.08` Hosting sized for expected traffic, with known limits and costs
+- [ ] **M** `CORE-HST.09` Hosting region considered for latency and data-location rules
+- [ ] **C:MIGRATION** `CORE-HST.10` DNS TTL lowered before cutover, and the old host kept until the switch is proven
+- [ ] **O** `CORE-HST.11` CDN and DDoS protection
+- [ ] **O** `CORE-HST.12` Infrastructure defined as code
+- [ ] **O** `CORE-HST.13` Staging protected by a password
+
+---
+
+## 8. Environments, Source Control, Secrets and Dependencies (`CORE-ENV`)
+
+Verifies environment separation and parity, Git version control and setup READMEs, secret management and Git history scans, individual access revocation, locked/vetted dependencies, reproducible builds, peer/self review, and repo ownership transfer plans. Prevents credential leaks, "works on my machine" setups, and lingering ex-contributor access.
+
+**Source playbooks:** [`source-control-and-change-integration.md`](../04-engineering-standards/source-control-and-change-integration.md) (Sec 2), [`environments-configuration-and-secrets.md`](../04-engineering-standards/environments-configuration-and-secrets.md) (Sec 2), [`dependencies-and-software-supply-chain.md`](../04-engineering-standards/dependencies-and-software-supply-chain.md) (Sec 2), [`code-quality-and-review.md`](../04-engineering-standards/code-quality-and-review.md) (Sec 2).
+
+- [ ] **M** `CORE-ENV.01` Separate development, staging, and production environments
+- [ ] **M** `CORE-ENV.02` Production differs from staging only by configuration
+- [ ] **M** `CORE-ENV.03` All code in version control, with a README that explains setup
+- [ ] **M** `CORE-ENV.04` Secrets held in environment variables or a secret manager; .env files and keys never committed
+- [ ] **M** `CORE-ENV.05` Repository history scanned for secrets before handover
+- [ ] **M** `CORE-ENV.06` Individual access for each person, no shared logins, and access removed when people leave
+- [ ] **M** `CORE-ENV.07` Dependency versions locked (lockfile committed)
+- [ ] **M** `CORE-ENV.08` Dependencies reviewed for licence and maintenance status; unneeded ones removed
+- [ ] **M** `CORE-ENV.09` Reproducible build: a clean checkout builds and runs from the README steps
+- [ ] **M** `CORE-ENV.10` Every change reviewed before reaching production (a second person, or a self-review checklist when working alone)
+- [ ] **M** `CORE-ENV.11` Repository ownership decided, with the client's access or transfer plan recorded
+- [ ] **O** `CORE-ENV.12` Automated checks on every change (lint, tests, build)
+- [ ] **O** `CORE-ENV.13` Branch protection
+- [ ] **O** `CORE-ENV.14` Automated dependency update tool
+- [ ] **O** `CORE-ENV.15` Pre-commit hooks for secrets and formatting
+- [ ] **O** `CORE-ENV.16` Preview deployments for each change
+
+---
+
+## 9. Testing and QA (`CORE-TST`)
+
+Verifies test plans, critical logic and end-to-end journey tests, device/browser checks, boundary/invalid form inputs, accessibility walkthroughs, error/redirect tests, defect severity logging, and synthetic test data. *(Canonical 12-part Core Testing family lives in [`./testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-T*`), where boundary integration testing `CORE-TLVL.03` is `M` and extra integration breadth `CORE-TST.12` here remains `O`. Feature-specific permission, payment, email, and cross-tenant tests live in `MOD-AUTH`, `MOD-PAY`, `MOD-MSG`, `MOD-MTN`.)*
+
+**Source playbooks:** [`testing-and-quality-engineering.md`](../04-engineering-standards/testing-and-quality-engineering.md) (Sec 2), [`08-verification-and-client-acceptance.md`](../03-delivery-lifecycle/08-verification-and-client-acceptance.md) (Sec 2).
+
+- [ ] **M** `CORE-TST.01` Test plan derived from the acceptance criteria
+- [ ] **M** `CORE-TST.02` Critical business logic tested (pricing, permissions, payments, calculations)
+- [ ] **M** `CORE-TST.03` Critical user journeys tested end to end (contact form, sign-up and login, checkout, and so on)
+- [ ] **M** `CORE-TST.04` Tested on the agreed browsers, devices, and screen sizes
+- [ ] **M** `CORE-TST.05` Forms tested with valid, invalid, empty, very long, and unexpected input
+- [ ] **M** `CORE-TST.06` Accessibility checks run (automated checks plus a keyboard walkthrough)
+- [ ] **M** `CORE-TST.07` Basic security checks run (see `CORE-SEC`)
+- [ ] **M** `CORE-TST.08` Redirects, 404 pages, and error pages tested
+- [ ] **M** `CORE-TST.09` Bugs recorded with severity; known issues listed and accepted by the client before launch
+- [ ] **M** `CORE-TST.10` Test data contains no real customer data
+- [ ] **C:MIGRATION** `CORE-TST.11` Redirect map and content parity tested against the old site
+- [ ] **O** `CORE-TST.12` Automated unit and integration tests beyond the critical logic
+- [ ] **O** `CORE-TST.13` Automated end-to-end tests for core journeys
+- [ ] **O** `CORE-TST.14` Load or stress test
+- [ ] **O** `CORE-TST.15` Regression run before every release
+- [ ] **O** `CORE-TST.16` Testing on real devices, not only emulators
+- [ ] **O** `CORE-TST.17` Exploratory testing by someone who did not build it
+- [ ] **O** `CORE-TST.18` Visual regression tests
+
+---
+
+## 10. Client Validation and Acceptance (`CORE-UAT`)
+
+Verifies staging UAT against acceptance criteria, tracked feedback resolution, client confirmation of copy/legal pages/notifications, formal change-request routing, and written go-live sign-off. Prevents post-launch disputes and unpaid UAT churn.
+
+**Source playbooks:** [`08-verification-and-client-acceptance.md`](../03-delivery-lifecycle/08-verification-and-client-acceptance.md) (Sec 2), [`validation-across-lifecycle.md`](../04-engineering-standards/validation-across-lifecycle.md) (Sec 1 & 2).
+
+- [ ] **M** `CORE-UAT.01` Client reviews on staging against the acceptance criteria
+- [ ] **M** `CORE-UAT.02` Feedback rounds tracked; each item fixed, deferred, or rejected with a reason
+- [ ] **M** `CORE-UAT.03` Client confirms content, legal pages, and contact details are correct
+- [ ] **M** `CORE-UAT.04` Client confirms analytics, forms, and notifications reach the right inboxes and accounts
+- [ ] **M** `CORE-UAT.05` New requests during acceptance logged as change requests (Project Delivery manages them)
+- [ ] **M** `CORE-UAT.06` Written sign-off recorded before go-live
+- [ ] **O** `CORE-UAT.07` Recorded demo or walkthrough for stakeholders who cannot attend
+- [ ] **O** `CORE-UAT.08` Short pilot with a few real users
+
+---
+
+## 11. Release and Deployment (`CORE-RLS`)
+
+Verifies staging rehearsal, pre-release backup, migration dry-runs, feasible rollback plans, live key verification, debug/test disablement, immediate production smoke tests, active alerting, release tagging, and post-launch watch. Prevents catastrophic cutover failures and stranded test keys.
+
+**Source playbooks:** [`09-release-readiness-and-deployment.md`](../03-delivery-lifecycle/09-release-readiness-and-deployment.md) (Sec 2), [`ci-cd-and-release-engineering.md`](../04-engineering-standards/ci-cd-and-release-engineering.md) (Sec 3–5).
+
+- [ ] **M** `CORE-RLS.01` Release checklist run on staging first
+- [ ] **M** `CORE-RLS.02` Backup taken immediately before the release
+- [ ] **M** `CORE-RLS.03` Migrations rehearsed on a copy of production data
+- [ ] **M** `CORE-RLS.04` Rollback plan written and feasible within the release window
+- [ ] **M** `CORE-RLS.05` Production configuration and secrets verified; test keys replaced by live keys (payments, email, analytics)
+- [ ] **M** `CORE-RLS.06` Debug and test modes off; indexing allowed on production and robots.txt correct
+- [ ] **M** `CORE-RLS.07` Smoke tests on production straight after deploy (home page, forms, login, checkout where they apply)
+- [ ] **M** `CORE-RLS.08` Monitoring and alerts active before the launch is announced
+- [ ] **M** `CORE-RLS.09` Release version tagged and change notes written
+- [ ] **M** `CORE-RLS.10` A named person watching the site closely for the first days after launch
+- [ ] **C:MIGRATION** `CORE-RLS.11` Redirect map live and verified; DNS cutover checked from several locations
+- [ ] **O** `CORE-RLS.12` Release in a low-traffic window, with the client informed
+- [ ] **O** `CORE-RLS.13` Canary or blue-green release, or feature flags
+- [ ] **O** `CORE-RLS.14` Automated deployment pipeline with one-step rollback
+- [ ] **O** `CORE-RLS.15` Cache purge and warm-up plan
+
+---
+
+## 12. Monitoring, Backup and Operations (`CORE-OPS`)
+
+Verifies uptime alerts reaching a real responder, log/error visibility, off-system tested backups, rebuild runbooks, renewal reminders, escalation contacts, security-update processes, and secret-free log retention. Prevents silent outages and unrecoverable infrastructure loss.
+
+**Source playbooks:** [`observability-and-operational-readiness.md`](../04-engineering-standards/observability-and-operational-readiness.md) (Sec 2–5), [`backup-recovery-and-incident-engineering.md`](../04-engineering-standards/backup-recovery-and-incident-engineering.md) (Sec 2), [`11-operation-maintenance-and-technical-closure.md`](../03-delivery-lifecycle/11-operation-maintenance-and-technical-closure.md) (Sec 2–5).
+
+- [ ] **M** `CORE-OPS.01` Uptime monitoring with alerts that reach a real person
+- [ ] **M** `CORE-OPS.02` Error tracking or log access to diagnose issues
+- [ ] **M** `CORE-OPS.03` Backups automated, stored separately from the live system, and restore proven by a test
+- [ ] **M** `CORE-OPS.04` Written steps to rebuild the system from scratch
+- [ ] **M** `CORE-OPS.05` Domain, SSL, hosting, and plugin renewal dates tracked with reminders
+- [ ] **M** `CORE-OPS.06` Alert recipients and escalation contacts written down
+- [ ] **M** `CORE-OPS.07` Security-update process defined for the platform and dependencies
+- [ ] **M** `CORE-OPS.08` Log retention and access limits defined; logs hold no secrets
+- [ ] **O** `CORE-OPS.09` Performance and cloud-cost monitoring with alerts
+- [ ] **O** `CORE-OPS.10` Status page for clients
+- [ ] **O** `CORE-OPS.11` Automated checks of key journeys in production
+- [ ] **O** `CORE-OPS.12` Disaster-recovery rehearsal (billable SOW add-on when contracted)
+
+---
+
+## 13. Documentation and Handover (`CORE-DOC`)
+
+Verifies architecture overview, verified setup/deploy runbooks, secret-free config reference, account/cost inventory, secure credential transfer and rotation, repo handover, backup docs, known issues, decision records, admin guide, support scope clarity, and signed handover. *(API docs and DB schema diagrams live in `MOD-API` and `MOD-DB`.)*
+
+**Source playbooks:** [`technical-documentation.md`](../04-engineering-standards/technical-documentation.md) (Sec 2), [`10-handover-and-support-transition.md`](../03-delivery-lifecycle/10-handover-and-support-transition.md) (Sec 2).
+
+- [ ] **M** `CORE-DOC.01` Overview of how the system works (components, data flow, hosting)
+- [ ] **M** `CORE-DOC.02` Setup, run, build, and deploy instructions that someone else has followed successfully
+- [ ] **M** `CORE-DOC.03` Configuration reference: names and purposes of settings, never secret values
+- [ ] **M** `CORE-DOC.04` List of all accounts and services: purpose, owner, renewal and cost, where access is held
+- [ ] **M** `CORE-DOC.05` Credentials transferred through a secure channel, then rotated after the transfer
+- [ ] **M** `CORE-DOC.06` Source code and repository access transferred as agreed
+- [ ] **M** `CORE-DOC.07` Backup and restore procedure documented
+- [ ] **M** `CORE-DOC.08` Known issues, limitations, and technical debt listed
+- [ ] **M** `CORE-DOC.09` Key technical decisions recorded
+- [ ] **M** `CORE-DOC.10` Admin or user guide covering the client's day-to-day tasks
+- [ ] **M** `CORE-DOC.11` What support is included after launch stated (Project Delivery owns the terms)
+- [ ] **M** `CORE-DOC.12` Handover session held and sign-off recorded
+- [ ] **O** `CORE-DOC.13` Short video walkthrough
+- [ ] **O** `CORE-DOC.14` Architecture diagram kept in the repository
+- [ ] **O** `CORE-DOC.15` Troubleshooting guide for common issues
+- [ ] **O** `CORE-DOC.16` List of open-source licences in use (Legal owns licensing decisions)
+
+---
+
+## 14. Maintenance, Warranty and Technical Closure (`CORE-MNT`)
+
+Verifies contracted bug-fix intake/severity rules, scheduled patching, backup verification, renewal tracking, monitoring reviews, clean access revocation/final backup at exit, and Legal-governed data deletion. Prevents unbilled warranty creep and lingering agency access after project closure.
+
+**Source playbooks:** [`11-operation-maintenance-and-technical-closure.md`](../03-delivery-lifecycle/11-operation-maintenance-and-technical-closure.md) (Sec 2 & 5), [`12-retirement-and-client-exit.md`](../03-delivery-lifecycle/12-retirement-and-client-exit.md) (Sec 3–5), [`ongoing-maintenance.md`](../05-engagement-patterns/ongoing-maintenance.md) (Sec 2–4).
+
+- [ ] **M** `CORE-MNT.01` Bug-fix intake and severity levels agreed for the warranty or support period (terms owned by Project Delivery and Sales)
+- [ ] **M** `CORE-MNT.02` Security and dependency updates scheduled on a defined cadence
+- [ ] **M** `CORE-MNT.03` Backups and restores verified on an agreed schedule
+- [ ] **M** `CORE-MNT.04` Renewals tracked (domain, SSL, hosting, plugins, API plans)
+- [ ] **M** `CORE-MNT.05` Monitoring reviewed on a defined cadence
+- [ ] **M** `CORE-MNT.06` When the engagement ends: agency access to client systems revoked, shared credentials rotated, final backup delivered
+- [ ] **C:PII** `CORE-MNT.07` Client data returned or deleted as the agreement says, with deletion confirmed in writing (Legal decides the terms)
+- [ ] **O** `CORE-MNT.08` Periodic health report to the client (uptime, updates applied, issues)
+- [ ] **O** `CORE-MNT.09` Technical debt reviewed at set intervals
+- [ ] **O** `CORE-MNT.10` Post-project review: what to reuse and what to improve
+
+---
+
+## 15. AI-Assisted Development (`CORE-AID`)
+
+Verifies data confidentiality boundaries when engineers use AI coding tools, human line-by-line review of generated code, verification of AI-suggested packages against hallucinations/typosquatting, and test/licence verification. Prevents IP/secret leaks and supply-chain attacks from hallucinated packages.
+
+**Source playbooks:** [`ai-assisted-development.md`](../04-engineering-standards/ai-assisted-development.md) (Sec 2), [`open-questions.md`](../open-questions.md) (`ENG-Q06`).
+
+- [ ] **M** `CORE-AID.01` No client secrets, credentials, or personal data pasted into AI tools unless the agency's rules and the client's terms allow it
+- [ ] **M** `CORE-AID.02` AI-generated code reviewed like any other code, with extra care for authentication, payments, security, and data access
+- [ ] **M** `CORE-AID.03` Packages suggested by AI checked to exist, be maintained, and be the intended library (AI tools sometimes suggest non-existent or look-alike packages)
+- [ ] **M** `CORE-AID.04` Generated code tested; copied snippets checked for licence problems
+- [ ] **O** `CORE-AID.05` Shared instruction file describing the project's conventions for AI tools
+- [ ] **O** `CORE-AID.06` Note of where AI materially shaped design decisions

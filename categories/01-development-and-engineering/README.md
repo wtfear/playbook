@@ -220,6 +220,9 @@ All technical standards in Category 01 must be grounded in these four operationa
     ├── reuse-and-starter-templates.md
     ├── retrospective-and-root-cause-learning.md
     └── improvement-backlog.md
+
+└── 07-verification-checklists/         # Layered verification checklists (Core, Modules, Types) + criteria
+    └── README.md
 ```
 
 > [!NOTE]
@@ -259,4 +262,5 @@ To maintain credibility and prevent operational bloat, practices progress throug
 - **Understand Subject Coverage:** Review [`coverage-matrix.md`](./coverage-matrix.md) to locate the canonical home for any technical topic.
 - **Check Progress & Priorities:** Review [`development-roadmap.md`](./development-roadmap.md) to see active drafting priorities.
 - **Review Open Technical Decisions:** Read [`open-questions.md`](./open-questions.md) to inspect pending architectural trade-offs.
+- **Verification Checklists:** Use the three-layer verification checklist system in [`07-verification-checklists/`](./07-verification-checklists/README.md) (`core.md`, `modules/`, `types/`).
 - **Inspect Validated Evidence:** Read [`../../research/01-development-and-engineering/evidence-register.md`](../../research/01-development-and-engineering/evidence-register.md) to review primary reference standards.

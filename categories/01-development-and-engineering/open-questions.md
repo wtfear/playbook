@@ -45,13 +45,18 @@ This register tracks unresolved architectural, operational, and technical govern
 | **ENG-Q15** | Architecture | When building content sites, what criteria determine choosing a headless CMS (Sanity, Strapi) vs traditional monolithic CMS (WordPress, Webflow)? | Medium: Client self-service editorial autonomy vs. engineering control. | Open | Establish architectural rubric |
 | **ENG-Q16** | Infrastructure | Should vector databases for AI RAG be hosted as embedded engines (pgvector, Chroma) or dedicated managed cloud clusters (Pinecone, Qdrant)? | High: Cost efficiency, maintenance overhead, query latency. | Open | Benchmark cost vs query scale |
 | **ENG-Q17** | Infrastructure | What default transactional email service provider (ESP) should the agency recommend to clients (Resend, Postmark, AWS SES)? | Medium: Developer experience, deliverability reputation, pricing tier. | Open | Evaluate ESP vendor tiers |
+| **ENG-Q18** | Staging Isolation (`CRIT-02`) | How must agency staging environments logically or physically isolate databases and runtimes across distinct clients to prevent cross-tenant data contamination? | Critical: Client data cross-contamination and privacy breach liability. | Open | Define staging tenant isolation standard |
+| **ENG-Q19** | Agent Tool Guardrails (`CRIT-03`) | What mandatory operational constraints (read-only DB connections, transactional sandboxes, human-in-the-loop approvals) must be enforced for autonomous LLM agent tool execution? | Critical: Accidental production state mutation or data deletion by AI agents. | Open | Formulate agent tool permission policy |
+| **ENG-Q20** | Bus-Factor Floor (`HIGH-03`) | What mandatory baseline protocol (daily remote feature branch push, shared password vault credential escrow) guarantees delivery continuity when a solo engineer is incapacitated? | High: Project delivery paralysis during single-developer emergencies. | Open | Standardize daily push & vault escrow rules |
+| **ENG-Q21** | LLM API Spend Ceilings (`HIGH-04`) | How are hard monthly spend caps and real-time usage alerts enforced on third-party AI provider dashboards (OpenAI, Anthropic, Replicate) to prevent unbounded credit card charges? | High: Uncapped corporate credit card liability from runaway agent loops. | Open | Align with Finance on provider spend caps |
+| **ENG-Q22** | Contractor Access Lifecycle (`HIGH-06`) | How are external contractor accounts governed (mandatory agency-managed organization seats, enforced 2FA, offboarding collaborator audit scripts) to prevent lingering repo admin access? | High: Supply-chain compromise and unauthorized intellectual property access. | Open | Align with People & Legal on contractor access |
 
 ---
 
 ## 2. In-Depth Context on Priority Decisions
 
 ### ENG-Q01: Default Technology Stack Selection
-- **Context:** Delivering technical excellence as a boutique agency requires focus. Spreading in-house knowledge across too many disparate stacks (e.g., Python + Django, TypeScript + Next.js, Go + HTMX, Ruby on Rails, PHP + Laravel) dilutes code review rigor and prevents reusable component libraries.
+- **Context:** Delivering technical excellence as a 20-member agency requires focus. Spreading in-house knowledge across too many disparate stacks (e.g., Python + Django, TypeScript + Next.js, Go + HTMX, Ruby on Rails, PHP + Laravel) dilutes code review rigor and prevents reusable component libraries.
 - **Trade-offs:** A unified TypeScript/JavaScript full-stack ecosystem (e.g., Next.js/React + Node.js/TypeScript + PostgreSQL) maximizes full-stack code reuse and shared context. However, specialized domains (AI pipelines, high-concurrency microservices, data engineering) frequently benefit from Python or Go.
 - **Proposed Direction:** Standardize on TypeScript as the default language for web, mobile, and standard APIs; designate Python as the secondary sanctioned language for AI, data pipelines, and automation scripting.
 
@@ -65,7 +70,27 @@ This register tracks unresolved architectural, operational, and technical govern
 ### ENG-Q04: Post-Launch Warranty vs. Ongoing Maintenance
 - **Context:** Clients frequently expect "free lifetime bug fixes" for any issue discovered after launch, leading to disputes over whether a bug is a defect in the original SOW or an environmental change (e.g., third-party API update, browser deprecation).
 - **Trade-offs:** A generous warranty (e.g., 60 days) builds client goodwill but creates open-ended unpaid developer commitments. A short warranty (e.g., 14 days) requires strict acceptance testing discipline.
-- **Proposed Direction:** A strict 14-day post-launch warranty limited to defects reproducing against original written acceptance criteria, followed by a mandatory transition to a monthly maintenance retainer for ongoing support.
+- **Proposed Direction:** A strict post-launch defect warranty defined in the client SOW (evaluated at 14 vs 30 days against written acceptance criteria), followed by a mandatory transition to a monthly maintenance retainer for ongoing support.
+
+### ENG-Q18: Multi-Client Staging Database & Runtime Isolation (CRIT-02)
+- **Context:** Staging environments for multiple clients must never share unsegmented databases or container runtimes where connection string errors could expose cross-client confidential data.
+- **Proposed Direction:** Standardize dedicated cloud project/account isolation or distinct encrypted database instances for every active client staging build.
+
+### ENG-Q19: Autonomous LLM Agent Tool Guardrails (CRIT-03)
+- **Context:** Autonomous AI agents equipped with database or external API tools must operate with hard execution boundaries to prevent accidental destructive state changes or table drops.
+- **Proposed Direction:** Require strictly scoped read-only database roles, transactional sandboxes, and human-in-the-loop confirmation gates for state-mutating tool actions.
+
+### ENG-Q20: Solo-Developer Continuity & Bus-Factor Floor (HIGH-03)
+- **Context:** While our 20-member team supports standard peer review and squad handoffs on most engagements, rare single-engineer micro-engagements face delivery halt if that engineer is incapacitated without shared credentials or remote code sync.
+- **Proposed Direction:** Establish a lightweight mandatory floor: daily pushes of unmerged work to remote feature branches and centralized secret escrow in an agency password vault.
+
+### ENG-Q21: Hard Monthly Spend Caps on Third-Party AI Provider Dashboards (HIGH-04)
+- **Context:** Cloud billing alerts (AWS/GCP) do not prevent runaway API fees on direct third-party model vendor dashboards (OpenAI, Anthropic) tied to agency credit cards.
+- **Proposed Direction:** Enforce mandatory hard spending limits and threshold alerts configured directly in provider consoles prior to deploying AI agent workflows.
+
+### ENG-Q22: Organization-Managed Contractor Account Lifecycle (HIGH-06)
+- **Context:** External contractors accessing client repositories via personal GitHub accounts often retain lingering collaborator permissions indefinitely post-contract.
+- **Proposed Direction:** Enforce agency-managed organization seats with mandatory 2FA and automated offboarding scripts that audit and revoke repository collaborator access.
 
 ---
 

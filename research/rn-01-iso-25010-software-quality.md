@@ -43,7 +43,7 @@ How should the agency objectively categorize non-functional requirements (NFRs) 
 
 ## 4. Evaluation for Our Agency Context
 
-- **Relevance to a 1–3 Person Agency:**
+- **Relevance to a 20-Member Agency:**
   - Provides a complete, professional checklist during intake so engineers do not overlook critical non-functional requirements (e.g., error recovery, accessibility, data backup) during scoping.
 - **Trade-offs & Heavyweight Pitfalls:**
   - Avoid formal mathematical scoring or full ISO audits on simple client MVPs. Use the 9 characteristics purely as a scoping taxonomy.

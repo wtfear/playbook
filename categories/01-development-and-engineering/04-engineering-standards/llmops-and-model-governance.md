@@ -47,7 +47,7 @@ related_documents:
 
 ## 3. Should (Recommended Practice & Judgment)
 
-- What is the most cost-effective and operationally lightweight model proxy layer for a 1–3 person agency managing multiple client AI apps?
+- What is the most cost-effective and operationally lightweight model proxy layer for a 20-member agency managing multiple client AI apps?
 - How should commercial API key billing be managed: should clients supply their own OpenAI/Anthropic organizational API keys, or does the agency re-bill with a margin?
 - What standardized dataset of adversarial prompts should be run in CI to verify prompt injection resilience before deploying new agent features?
 

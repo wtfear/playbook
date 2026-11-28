@@ -30,21 +30,21 @@ Defines the proposed practices for operating, monitoring, maintaining, and suppo
 To ensure engineers are not overwhelmed by repetitive operational tasks, all production operations adhere to pragmatic toil management principles:
 
 - **The Toil Budget:** Engineering capacity should prioritize automation, defect prevention, and system hardening over manual operational churn ("toil"). Manual tasks (deployments, resets, repetitive triage) should not dominate daily delivery.
-- **On-Call & Support Model:** [Pending Founder Decision — see ENG-Q08 in [`../open-questions.md`](../open-questions.md)]. Support and on-call models for a 1–3 person agency must be decided commercially by founders before any operational policy is codified. Availability tiers, on-call compensation, and coverage hours must align with commercial contracts rather than theoretical enterprise rotations.
+- **On-Call & Support Model:** [Pending Founder Decision — see ENG-Q08 in [`../open-questions.md`](../open-questions.md)]. Support and on-call models for a 20-member agency must be decided commercially by founders before any operational policy is codified. Availability tiers, on-call compensation, and coverage hours must align with commercial contracts rather than theoretical enterprise rotations.
 - **Toil Elimination Automations:** Any operational procedure performed manually more than three times should be converted into an automated script, CI workflow, or self-service administrative endpoint where feasible.
 
 ---
 
 ## 3. Error Budget Burn & Action Policy
 
-Production systems operate under a quantitative error budget derived from agreed SLOs (e.g., 99.9% uptime allows 43.2 minutes of downtime or degraded error budget per 30-day window). Engineering actions are gated by remaining budget:
+Production systems operate under service-level targets agreed with clients. Error budget burn rates and telemetry trends serve as **internal advisory signals and operational health indicators** to inform engineering priorities—they do not represent unilateral deployment or feature freezes:
 
-| Error Budget State | Operational Condition | Engineering & Deployment Action |
+| Error Budget State | Operational Condition | Engineering & Advisory Action |
 | :--- | :--- | :--- |
 | **Healthy (100% – 50% remaining)** | System operating within targets. | Normal feature release velocity; standard deployment cadence. |
-| **Degraded (50% – 25% remaining)** | Elevated error or latency trends. | Review upcoming releases; high-risk architectural or database changes delayed until stability is re-established. |
-| **Critical (25% – 0% remaining)** | Approaching complete SLO exhaustion. | Elevated release scrutiny; non-critical deployments paused pending Technical Owner and Project Delivery review. |
-| **Exhausted (0% remaining)** | SLO breached. | **Reliability Escalation & Client Alignment.** Engineering documents technical root causes, quantifies ongoing operational risk, and recommends stabilization work. Any schedule adjustment, feature freeze, or milestone reprioritization requires explicit commercial approval by **Project Delivery** ([`../../11-project-delivery-and-client-service/README.md`](../../11-project-delivery-and-client-service/README.md)) and the client. |
+| **Degraded (50% – 25% remaining)** | Elevated error or latency trends. | Advisory signal: review upcoming releases and monitor high-risk architectural or database changes. |
+| **Critical (25% – 0% remaining)** | Approaching target threshold. | Advisory signal: elevated release scrutiny; technical owner flags reliability stabilization recommendations to Project Delivery. |
+| **Exhausted (0% remaining)** | Target threshold breached. | **Reliability Escalation & Client Alignment.** Engineering documents technical root causes, quantifies ongoing operational risk, and recommends stabilization work. Any schedule adjustment, feature reprioritization, or dedicated stabilization sprint requires explicit commercial consultation with **Project Delivery** ([`../../11-project-delivery-and-client-service/README.md`](../../11-project-delivery-and-client-service/README.md)) and client approval—never an autonomous or unilateral engineering freeze. |
 
 ---
 
@@ -63,11 +63,11 @@ Operations maintains a strict boundary between infrastructure health and product
 
 ---
 
-## 5. Routine Maintenance Cycles & Disaster Recovery Drills
+## 5. Routine Maintenance Cycles & Disaster Recovery
 
 - **Weekly Routine:** Vulnerability triage, failed background job inspection, log volume review.
 - **Monthly Routine:** Dependency minor updates, cloud cost audit against budgets, operational SLA reporting.
-- **Quarterly Disaster Recovery Drill:** Mandatory simulated backup restoration into an isolated sandbox to measure actual Recovery Time Objective (RTO) and Recovery Point Objective (RPO) against targets.
+- **Disaster Recovery (Optional Billable Client Add-on):** Simulated backup restoration into an isolated sandbox to measure actual Recovery Time Objective (RTO) and Recovery Point Objective (RPO) against targets is an optional, billable client add-on, applicable only when explicitly contracted in the client Statement of Work. Standard small-client applications and MVPs rely on cloud provider managed point-in-time recovery (PITR) and automated daily snapshots.
 
 ---
 
