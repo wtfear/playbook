@@ -301,22 +301,22 @@ Verifies architecture overview, verified setup/deploy runbooks, secret-free conf
 
 **Source playbooks:** [`technical-documentation.md`](../04-engineering-standards/technical-documentation.md) (Sec 2), [`10-handover-and-support-transition.md`](../03-delivery-lifecycle/10-handover-and-support-transition.md) (Sec 2).
 
-- [ ] **M** `CORE-DOC.01` Overview of how the system works (components, data flow, hosting)
-- [ ] **M** `CORE-DOC.02` Setup, run, build, and deploy instructions that someone else has followed successfully
-- [ ] **M** `CORE-DOC.03` Configuration reference: names and purposes of settings, never secret values
-- [ ] **M** `CORE-DOC.04` List of all accounts and services: purpose, owner, renewal and cost, where access is held
-- [ ] **M** `CORE-DOC.05` Credentials transferred through a secure channel, then rotated after the transfer
-- [ ] **M** `CORE-DOC.06` Source code and repository access transferred as agreed
-- [ ] **M** `CORE-DOC.07` Backup and restore procedure documented
-- [ ] **M** `CORE-DOC.08` Known issues, limitations, and technical debt listed
-- [ ] **M** `CORE-DOC.09` Key technical decisions recorded
-- [ ] **M** `CORE-DOC.10` Admin or user guide covering the client's day-to-day tasks
-- [ ] **M** `CORE-DOC.11` What support is included after launch stated (Project Delivery owns the terms)
-- [ ] **M** `CORE-DOC.12` Handover session held and sign-off recorded
-- [ ] **O** `CORE-DOC.13` Short video walkthrough
-- [ ] **O** `CORE-DOC.14` Architecture diagram kept in the repository
-- [ ] **O** `CORE-DOC.15` Troubleshooting guide for common issues
-- [ ] **O** `CORE-DOC.16` List of open-source licences in use (Legal owns licensing decisions)
+- [ ] **M** `CORE-DOC.01` Overview of how the system works (components, data flow, hosting) - [criteria](./criteria/core-doc.md#core-doc01)
+- [ ] **M** `CORE-DOC.02` Setup, run, build, and deploy instructions that someone else has followed successfully - [criteria](./criteria/core-doc.md#core-doc02)
+- [ ] **M** `CORE-DOC.03` Configuration reference: names and purposes of settings, never secret values - [criteria](./criteria/core-doc.md#core-doc03)
+- [ ] **M** `CORE-DOC.04` List of all accounts and services: purpose, owner, renewal and cost, where access is held - [criteria](./criteria/core-doc.md#core-doc04)
+- [ ] **M** `CORE-DOC.05` Credentials transferred through a secure channel, then rotated after the transfer - [criteria](./criteria/core-doc.md#core-doc05)
+- [ ] **M** `CORE-DOC.06` Source code and repository access transferred as agreed - [criteria](./criteria/core-doc.md#core-doc06)
+- [ ] **M** `CORE-DOC.07` Backup and restore procedure documented - [criteria](./criteria/core-doc.md#core-doc07)
+- [ ] **M** `CORE-DOC.08` Known issues, limitations, and technical debt listed - [criteria](./criteria/core-doc.md#core-doc08)
+- [ ] **M** `CORE-DOC.09` Key technical decisions recorded - [criteria](./criteria/core-doc.md#core-doc09)
+- [ ] **M** `CORE-DOC.10` Admin or user guide covering the client's day-to-day tasks - [criteria](./criteria/core-doc.md#core-doc10)
+- [ ] **M** `CORE-DOC.11` What support is included after launch stated (Project Delivery owns the terms) - [criteria](./criteria/core-doc.md#core-doc11)
+- [ ] **M** `CORE-DOC.12` Handover session held and sign-off recorded - [criteria](./criteria/core-doc.md#core-doc12)
+- [ ] **O** `CORE-DOC.13` Short video walkthrough - [criteria](./criteria/core-doc.md#core-doc13)
+- [ ] **O** `CORE-DOC.14` Architecture diagram kept in the repository - [criteria](./criteria/core-doc.md#core-doc14)
+- [ ] **O** `CORE-DOC.15` Troubleshooting guide for common issues - [criteria](./criteria/core-doc.md#core-doc15)
+- [ ] **O** `CORE-DOC.16` List of open-source licences in use (Legal owns licensing decisions) - [criteria](./criteria/core-doc.md#core-doc16)
 
 ---
 
@@ -326,16 +326,16 @@ Verifies contracted bug-fix intake/severity rules, scheduled patching, backup ve
 
 **Source playbooks:** [`11-operation-maintenance-and-technical-closure.md`](../03-delivery-lifecycle/11-operation-maintenance-and-technical-closure.md) (Sec 2 & 5), [`12-retirement-and-client-exit.md`](../03-delivery-lifecycle/12-retirement-and-client-exit.md) (Sec 3–5), [`ongoing-maintenance.md`](../05-engagement-patterns/ongoing-maintenance.md) (Sec 2–4).
 
-- [ ] **M** `CORE-MNT.01` Bug-fix intake and severity levels agreed for the warranty or support period (terms owned by Project Delivery and Sales)
-- [ ] **M** `CORE-MNT.02` Security and dependency updates scheduled on a defined cadence
-- [ ] **M** `CORE-MNT.03` Backups and restores verified on an agreed schedule
-- [ ] **M** `CORE-MNT.04` Renewals tracked (domain, SSL, hosting, plugins, API plans)
-- [ ] **M** `CORE-MNT.05` Monitoring reviewed on a defined cadence
-- [ ] **M** `CORE-MNT.06` When the engagement ends: agency access to client systems revoked, shared credentials rotated, final backup delivered
-- [ ] **C:PII** `CORE-MNT.07` Client data returned or deleted as the agreement says, with deletion confirmed in writing (Legal decides the terms)
-- [ ] **O** `CORE-MNT.08` Periodic health report to the client (uptime, updates applied, issues)
-- [ ] **O** `CORE-MNT.09` Technical debt reviewed at set intervals
-- [ ] **O** `CORE-MNT.10` Post-project review: what to reuse and what to improve
+- [ ] **M** `CORE-MNT.01` Bug-fix intake and severity levels agreed for the warranty or support period (terms owned by Project Delivery and Sales) - [criteria](./criteria/core-mnt.md#core-mnt01)
+- [ ] **M** `CORE-MNT.02` Security and dependency updates scheduled on a defined cadence - [criteria](./criteria/core-mnt.md#core-mnt02)
+- [ ] **M** `CORE-MNT.03` Backups and restores verified on an agreed schedule - [criteria](./criteria/core-mnt.md#core-mnt03)
+- [ ] **M** `CORE-MNT.04` Renewals tracked (domain, SSL, hosting, plugins, API plans) - [criteria](./criteria/core-mnt.md#core-mnt04)
+- [ ] **M** `CORE-MNT.05` Monitoring reviewed on a defined cadence - [criteria](./criteria/core-mnt.md#core-mnt05)
+- [ ] **M** `CORE-MNT.06` When the engagement ends: agency access to client systems revoked, shared credentials rotated, final backup delivered - [criteria](./criteria/core-mnt.md#core-mnt06)
+- [ ] **C:PII** `CORE-MNT.07` Client data returned or deleted as the agreement says, with deletion confirmed in writing (Legal decides the terms) - [criteria](./criteria/core-mnt.md#core-mnt07)
+- [ ] **O** `CORE-MNT.08` Periodic health report to the client (uptime, updates applied, issues) - [criteria](./criteria/core-mnt.md#core-mnt08)
+- [ ] **O** `CORE-MNT.09` Technical debt reviewed at set intervals - [criteria](./criteria/core-mnt.md#core-mnt09)
+- [ ] **O** `CORE-MNT.10` Post-project review: what to reuse and what to improve - [criteria](./criteria/core-mnt.md#core-mnt10)
 
 ---
 
@@ -345,9 +345,9 @@ Verifies data confidentiality boundaries when engineers use AI coding tools, hum
 
 **Source playbooks:** [`ai-assisted-development.md`](../04-engineering-standards/ai-assisted-development.md) (Sec 2), [`open-questions.md`](../open-questions.md) (`ENG-Q06`).
 
-- [ ] **M** `CORE-AID.01` No client secrets, credentials, or personal data pasted into AI tools unless the agency's rules and the client's terms allow it
-- [ ] **M** `CORE-AID.02` AI-generated code reviewed like any other code, with extra care for authentication, payments, security, and data access
-- [ ] **M** `CORE-AID.03` Packages suggested by AI checked to exist, be maintained, and be the intended library (AI tools sometimes suggest non-existent or look-alike packages)
-- [ ] **M** `CORE-AID.04` Generated code tested; copied snippets checked for licence problems
-- [ ] **O** `CORE-AID.05` Shared instruction file describing the project's conventions for AI tools
-- [ ] **O** `CORE-AID.06` Note of where AI materially shaped design decisions
+- [ ] **M** `CORE-AID.01` No client secrets, credentials, or personal data pasted into AI tools unless the agency's rules and the client's terms allow it - [criteria](./criteria/core-aid.md#core-aid01)
+- [ ] **M** `CORE-AID.02` AI-generated code reviewed like any other code, with extra care for authentication, payments, security, and data access - [criteria](./criteria/core-aid.md#core-aid02)
+- [ ] **M** `CORE-AID.03` Packages suggested by AI checked to exist, be maintained, and be the intended library (AI tools sometimes suggest non-existent or look-alike packages) - [criteria](./criteria/core-aid.md#core-aid03)
+- [ ] **M** `CORE-AID.04` Generated code tested; copied snippets checked for licence problems - [criteria](./criteria/core-aid.md#core-aid04)
+- [ ] **O** `CORE-AID.05` Shared instruction file describing the project's conventions for AI tools - [criteria](./criteria/core-aid.md#core-aid05)
+- [ ] **O** `CORE-AID.06` Note of where AI materially shaped design decisions - [criteria](./criteria/core-aid.md#core-aid06)
