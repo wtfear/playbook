@@ -188,4 +188,4 @@ To assemble a project's verification checklist by hand:
 - `data-engineering-and-analytics.md` (`DAT`), `cloud-and-platform-engineering.md` (`CLD`), `desktop-applications.md` (`DSK`) — *Pending Stage 3*
 
 ### Criteria (`criteria/`)
-- [`criteria/README.md`](./criteria/README.md) — Criteria index (Stage 2 Pilot complete: [`core-sec.md`](./criteria/core-sec.md), [`mod-db.md`](./criteria/mod-db.md), [`web-seo.md`](./criteria/web-seo.md), [`type-ai-applications-and-agents.md`](./criteria/type-ai-applications-and-agents.md); remaining criteria pending Stage 3)
+- [`criteria/README.md`](./criteria/README.md) — Criteria index (`core-sec.md`, `mod-api.md`, `mod-auth.md`, `mod-db.md`, `mod-int.md`, `mod-pay.md`, `web-seo.md`, `type-ai-applications-and-agents.md`, `type-backend-and-apis.md`, `mobile-*.md`, `overlays.md`, and `testing/criteria/`)

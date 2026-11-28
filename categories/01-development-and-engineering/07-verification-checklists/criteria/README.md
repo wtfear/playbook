@@ -24,7 +24,11 @@ related_documents:
 
 ## Stage 2 Pilot Criteria Files
 - [`core-sec.md`](./core-sec.md) — Core Section 4: Security (`CORE-SEC.01`–`CORE-SEC.20`)
+- [`mod-api.md`](./mod-api.md) — Module: Backend and APIs (`MOD-API.01`–`MOD-API.18`)
+- [`mod-auth.md`](./mod-auth.md) — Module: Authentication and Authorization (`MOD-AUTH.01`–`MOD-AUTH.16`)
 - [`mod-db.md`](./mod-db.md) — Module: Database and Data (`MOD-DB.01`–`MOD-DB.21`)
+- [`mod-int.md`](./mod-int.md) — Module: Third-Party Integrations (`MOD-INT.01`–`MOD-INT.12`)
+- [`mod-pay.md`](./mod-pay.md) — Module: Payments and E-Commerce (`MOD-PAY.01`–`MOD-PAY.24`)
 - [`web-seo.md`](./web-seo.md) — Type Web Section 4: Technical SEO (`WEB-SEO.01`–`WEB-SEO.22`)
 - [`type-ai-applications-and-agents.md`](./type-ai-applications-and-agents.md) — Type: AI Applications and Agents (`AIA-SCP`–`AIA-HND`, unified 44 criteria entries covering `AIA-EVL`, `AIA-TLS`, `AIA-INJ`, `AIA-ARC`, `AIA-RAG`, and `AIA-OBS.01`)
 - [`type-backend-and-apis.md`](./type-backend-and-apis.md) — Type: Backend and APIs (`BAPI-CNT`–`BAPI-OPS`, all 35 items 1-to-1)
