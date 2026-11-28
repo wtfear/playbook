@@ -103,8 +103,8 @@ related_documents:
 ### WEB-SEO.10 - Mobile-friendly layout and acceptable Core Web Vitals (see `WEB-PRF`)
 - **Tag:** C:SEO — Meets mobile-first indexing and page-experience ranking signals.
 - **Why required:** Search engines evaluate sites primarily via mobile crawling and use Core Web Vitals (`LCP`, `INP`, `CLS`) as page-experience signals; slow or shifting mobile pages lose visibility and conversions.
-- **Satisfied when:** Key page templates pass mobile viewport/tap-target checks without horizontal overflow and meet the project's agreed Core Web Vitals targets (`WEB-PRF`), with Google's "Good" thresholds (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` at the 75th percentile) used as the baseline reference unless another target is documented.
-- **Reference values:** web.dev Core Web Vitals thresholds: `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` at 75th percentile (`https://web.dev/articles/vitals`, Google, accessed 2026-11-28 — reference, not policy).
+- **Satisfied when:** Key page templates pass mobile viewport/tap-target checks without horizontal overflow and meet the project's agreed Core Web Vitals targets (`WEB-PRF`); Google's "Good" thresholds (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` at the 75th percentile) are cited as **external Google Search Central / web.dev reference benchmarks (time-sensitive)** rather than fixed agency SLA policy unless adopted per project.
+- **Reference values:** External Google Search Central / web.dev Core Web Vitals reference benchmarks (time-sensitive): `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` at 75th percentile (`https://web.dev/articles/vitals`, Google, accessed 2026-11-28 — external reference, not invented agency policy).
 - **Decide per project:** Agreed performance budget and target device/network profile (`WEB-PRF`, Development with client).
 - **N/A when:** `SEO` flag is off (note: performance checks still apply under `WEB-PRF`).
 - **Basis:** `categories/01-development-and-engineering/04-engineering-standards/technical-seo-and-web-discoverability.md` (Sec 2); `performance-and-capacity.md`. Confidence: `EXTERNAL`.

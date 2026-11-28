@@ -42,23 +42,25 @@ related_documents:
 
 To assemble a project's verification checklist by hand:
 1. Create a project checklist folder in the project's docs or tracker.
-2. Copy [`core.md`](./core.md) into the project.
-3. Review the **Flag Registry** below and copy only the **Module** files (`modules/*.md`) whose flags apply to the project.
-4. Copy the applicable **Type** file(s) (`types/*.md`) matching the deliverables (e.g., `web.md` + `ai-applications-and-agents.md` for an AI-enabled web app).
-5. For every item in the copied files, record **Status** (`Done` / `N/A` with reason / `Open`) and attach **Evidence** (PR link, test output, screenshot, or sign-off note). Do not tick the master copies in this repository.
+2. Check if a **Situational Overlay** ([`overlays/README.md`](./overlays/README.md)) applies (`HOTFIX`, `PROTOTYPE`, `TAKEOVER`, `CLIENT-EXIT`); if `HOTFIX`, `PROTOTYPE`, or `CLIENT-EXIT` applies, use that overlay instead of the full `core.md` gate.
+3. Otherwise, select the **Risk Tier** (`Tier 1 Lightweight`, `Tier 2 Standard`, or `Tier 3 High-Risk`) at the top of [`core.md`](./core.md) and copy [`core.md`](./core.md) into the project.
+4. Review the **Flag Registry** below and copy only the **Module** files (`modules/*.md`) whose flags apply to the project. *(Note: `M` tags inside a module file apply **only when that module is activated**, never on pure static sites.)*
+5. Copy the applicable **Type** file(s) (`types/*.md`) matching the deliverables (e.g., `web.md` + `ai-applications-and-agents.md` for an AI-enabled web app).
+6. For every active item in the copied files, record **Status** (`Done` / `N/A` with reason / `Open`) and attach **Evidence** (PR link, test output, screenshot, or sign-off note). Do not tick the master copies in this repository.
 
 ---
 
 ## 3. ID Scheme & Tag Meanings
 
-- **ID Format:** `{LAYER}-{AREA}.{NN}` (for example `CORE-SEC.03`, `MOD-DB.05`, `WEB-SEO.04`). IDs are never reused or renumbered.
-- **Layer Codes:** `CORE` (Universal), `MOD` (Feature Modules), `WEB` (Web), `SAAS` (SaaS), `MOB` (Mobile), `BAPI` (Backend & APIs), `AUT` (Automation & Business Systems), `AIA` (AI Applications & Agents), `DAT` (Data Engineering & Analytics), `CLD` (Cloud & Platform), `DSK` (Desktop).
+- **ID Format:** `{LAYER}-{AREA}.{NN}` (for example `CORE-SEC.03`, `MOD-DB.05`, `WEB-SEO.04`, `OVR-HFX.01`). IDs are never reused or renumbered.
+- **Layer Codes:** `CORE` (Universal), `MOD` (Feature Modules), `OVR` (Situational Overlays), `WEB` (Web), `SAAS` (SaaS), `MOB` (Mobile), `BAPI` (Backend & APIs), `AUT` (Automation & Business Systems), `AIA` (AI Applications & Agents), `DAT` (Data Engineering & Analytics), `CLD` (Cloud & Platform), `DSK` (Desktop).
 
 | Tag | Meaning |
 | :--- | :--- |
-| **M** | Mandatory. Must be Done, or marked `N/A` with a one-line reason. |
+| **M** | Mandatory (or mandatory *when the owning module/overlay is activated*). Must be Done, or marked `N/A` with a one-line reason. |
 | **C:FLAG** | Conditional. Mandatory when that flag applies to the project; otherwise skip it. |
 | **O** | Optional or recommended. Do it when the project warrants it; skipping needs no justification. |
+| **`·S1` / `·S2` / `·S3`** | Stage-scoped suffix used in `types/saas.md` (`S1` MVP/launch, `S2` growth/scale, `S3` enterprise/compliance), e.g., `M·S2` or `C:BILLING·S1`. |
 
 ---
 
@@ -135,8 +137,10 @@ To assemble a project's verification checklist by hand:
 | `DATA` | Data pipeline / warehouse / BI analytics | [`testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-TDOM.05`) |
 | `CLOUD` | Custom cloud infrastructure / IaC / containers | [`testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-TSTA.05`, `CORE-TDOM.06`) |
 | `DESKTOP` | Desktop application deliverable | [`testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-TDOM.07`) |
-| `TAKEOVER` | Engagement pattern: existing/legacy codebase takeover | [`testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-TDES.05`) |
-| `PROTOTYPE` | Engagement pattern: prototype / MVP / POC | [`testing/testing-matrix.md`](./testing/testing-matrix.md) & `CORE-TSTR.04` |
+| `TAKEOVER` | Engagement pattern: existing/legacy codebase takeover | [`overlays/takeover.md`](./overlays/takeover.md) (`OVR-TKV`) & `CORE-TDES.05` |
+| `PROTOTYPE` | Engagement pattern: prototype / MVP / POC | [`overlays/prototype.md`](./overlays/prototype.md) (`OVR-PRO`), [`testing/testing-matrix.md`](./testing/testing-matrix.md), & `CORE-TSTR.04` |
+| `HOTFIX` | Engagement pattern: emergency P0/P1 production hotfix | [`overlays/hotfix.md`](./overlays/hotfix.md) (`OVR-HFX`) |
+| `CLIENT-EXIT` | Lifecycle Stage 12: retirement and client offboarding | [`overlays/client-exit.md`](./overlays/client-exit.md) (`OVR-EXT`) |
 | `GRAPHQL` | Service exposes a GraphQL API (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-SEC.05`) |
 | `GRPC` | Service exposes gRPC endpoints (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-SEC.06`) |
 | `REALTIME` | Service uses WebSockets or Server-Sent Events (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-RT.01`–`05`) |
@@ -166,6 +170,13 @@ To assemble a project's verification checklist by hand:
 - [`modules/multi-tenancy.md`](./modules/multi-tenancy.md) (`MOD-MTN`)
 - [`modules/ai-features.md`](./modules/ai-features.md) (`MOD-AI`)
 - [`modules/languages-and-regions.md`](./modules/languages-and-regions.md) (`MOD-I18N`)
+
+### Situational Overlays (`overlays/`)
+- [`overlays/README.md`](./overlays/README.md) — Overlay scoping & override rules (`OVR-*`, `58` items total)
+- [`overlays/hotfix.md`](./overlays/hotfix.md) (`OVR-HFX`, 13 items) — Emergency production hotfix fast-track
+- [`overlays/prototype.md`](./overlays/prototype.md) (`OVR-PRO`, 13 items) — Time-boxed prototype / PoC safety floor
+- [`overlays/takeover.md`](./overlays/takeover.md) (`OVR-TKV`, 16 items) — Legacy/undocumented codebase takeover gate
+- [`overlays/client-exit.md`](./overlays/client-exit.md) (`OVR-EXT`, 16 items) — Stage 12 retirement & client offboarding
 
 ### Types (`types/`)
 - [`types/web.md`](./types/web.md) (`WEB`) — Web Applications & Websites

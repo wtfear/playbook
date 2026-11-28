@@ -22,6 +22,9 @@ related_documents:
 
 **Applies when:** `BACKEND` or `PUBLICAPI` flag is active.
 
+> [!IMPORTANT]
+> **Conditional Module Activation:** The `M` tags below apply **only when this module is activated** (the project has custom server-side backend endpoints or a public/partner API). Never assemble this module on pure static or brochure sites.
+
 ## Backend and APIs
 
 Verifies server-side authorization, input validation, error handling, pagination, timeouts, background job offloading, and public API contracts. Prevents broken access control, unbounded queries, synchronous timeouts, and breaking API changes.

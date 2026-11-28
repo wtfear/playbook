@@ -20,10 +20,16 @@ related_documents:
 > [!IMPORTANT]
 > **The playbook owns the rule; this checklist only verifies it. If they disagree, fix the checklist.**
 
-**Applies to:** Every engineering project, tailored by risk tier (`01-engineering-governance/project-risk-and-tailoring.md`). Copy this file into the project alongside the active [`modules/`](./README.md#4-flag-registry-global-non-colliding) and [`types/`](./README.md#5-file-inventory-stage-1).
+**Applies to:** Every engineering project, tailored by **Risk Tier** ([`project-risk-and-tailoring.md`](../01-engineering-governance/project-risk-and-tailoring.md)) or **Situational Overlay** ([`./overlays/README.md`](./overlays/README.md)). Copy this file into the project alongside active [`modules/`](./README.md#4-flag-registry-global-non-colliding) and [`types/`](./README.md#5-file-inventory-stage-1).
+
+### Risk-Tier Selector (Choose One Before Ticking Items)
+- [ ] **Tier 1 — Lightweight** *(brochure sites, simple internal tools, low-risk MVPs)*: Only `CORE-SEC` (M items), `CORE-VAL` (M items), `CORE-HST` (M items), `CORE-ENV` (M items), `CORE-RLS` (M items), `CORE-REQ.01`–`03`/`.16`/`.18`, and `CORE-DOC.01`–`03` remain mandatory (**M**). All `CORE-EST`, `CORE-ARC`, `CORE-REL`, `CORE-UAT`, `CORE-OPS`, `CORE-MNT`, `CORE-AID`, and remaining `CORE-REQ`/`CORE-DOC` items downgrade to **O** (skip without `N/A` paperwork).
+- [ ] **Tier 2 — Standard** *(production web apps, B2B SaaS S1–S2, mobile apps, APIs, active integrations)*: All **M** and active **C:FLAG** items apply.
+- [ ] **Tier 3 — High-Risk / Enterprise** *(regulated data, multi-tenant S3, high-volume payments, autonomous AI agents)*: All **M**, active **C:FLAG**, and elevated security/audit/recovery checks apply.
+- **Overlay Override:** If `HOTFIX` ([`overlays/hotfix.md`](./overlays/hotfix.md)), `PROTOTYPE` ([`overlays/prototype.md`](./overlays/prototype.md)), or `CLIENT-EXIT` ([`overlays/client-exit.md`](./overlays/client-exit.md)) is active, **use that overlay instead of this full 202-item file**.
 
 ### Core Profile Flags
-- [ ] **MIGRATION** - replaces or migrates an existing live system (`CORE-REQ.17`, `CORE-HST.10`, `CORE-TST.11`, `CORE-RLS.11`)
+- [ ] **MIGRATION** - replaces or migrates an existing live system (`CORE-REQ.17`, `CORE-HST.10`, `CORE-RLS.11`, plus `CORE-T*`)
 - [ ] **PII** - collects or stores personal data (`CORE-REQ.18`, `CORE-MNT.07`)
 - [ ] **INTEGRATIONS** - uses third-party APIs or services (`CORE-HST.01`, plus `MOD-INT`)
 
@@ -218,30 +224,12 @@ Verifies environment separation and parity, Git version control and setup README
 
 ---
 
-## 9. Testing and QA (`CORE-TST`)
+## 9. Testing and QA (`CORE-TST` -> Pointer to `CORE-T*`)
 
-Verifies test plans, critical logic and end-to-end journey tests, device/browser checks, boundary/invalid form inputs, accessibility walkthroughs, error/redirect tests, defect severity logging, and synthetic test data. *(Canonical 12-part Core Testing family lives in [`./testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-T*`), where boundary integration testing `CORE-TLVL.03` is `M` and extra integration breadth `CORE-TST.12` here remains `O`. Feature-specific permission, payment, email, and cross-tenant tests live in `MOD-AUTH`, `MOD-PAY`, `MOD-MSG`, `MOD-MTN`.)*
+> [!IMPORTANT]
+> **Single Mandatory Testing Gate:** All Core Testing checks live in [`./testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-TSTR` through `CORE-TROL`, 71 items with 1-to-1 criteria). Do **not** duplicate testing checks here. Feature-specific tests live in `MOD-AUTH`, `MOD-PAY`, `MOD-MSG`, and `MOD-MTN`, and project-type tests live in `types/*.md`.
 
-**Source playbooks:** [`testing-and-quality-engineering.md`](../04-engineering-standards/testing-and-quality-engineering.md) (Sec 2), [`08-verification-and-client-acceptance.md`](../03-delivery-lifecycle/08-verification-and-client-acceptance.md) (Sec 2).
-
-- [ ] **M** `CORE-TST.01` Test plan derived from the acceptance criteria
-- [ ] **M** `CORE-TST.02` Critical business logic tested (pricing, permissions, payments, calculations)
-- [ ] **M** `CORE-TST.03` Critical user journeys tested end to end (contact form, sign-up and login, checkout, and so on)
-- [ ] **M** `CORE-TST.04` Tested on the agreed browsers, devices, and screen sizes
-- [ ] **M** `CORE-TST.05` Forms tested with valid, invalid, empty, very long, and unexpected input
-- [ ] **M** `CORE-TST.06` Accessibility checks run (automated checks plus a keyboard walkthrough)
-- [ ] **M** `CORE-TST.07` Basic security checks run (see `CORE-SEC`)
-- [ ] **M** `CORE-TST.08` Redirects, 404 pages, and error pages tested
-- [ ] **M** `CORE-TST.09` Bugs recorded with severity; known issues listed and accepted by the client before launch
-- [ ] **M** `CORE-TST.10` Test data contains no real customer data
-- [ ] **C:MIGRATION** `CORE-TST.11` Redirect map and content parity tested against the old site
-- [ ] **O** `CORE-TST.12` Automated unit and integration tests beyond the critical logic
-- [ ] **O** `CORE-TST.13` Automated end-to-end tests for core journeys
-- [ ] **O** `CORE-TST.14` Load or stress test
-- [ ] **O** `CORE-TST.15` Regression run before every release
-- [ ] **O** `CORE-TST.16` Testing on real devices, not only emulators
-- [ ] **O** `CORE-TST.17` Exploratory testing by someone who did not build it
-- [ ] **O** `CORE-TST.18` Visual regression tests
+- **Tier 1 (Lightweight) & Overlays:** Use [`./testing/testing-matrix.md`](./testing/testing-matrix.md) (`PROTOTYPE` / lightweight column) or [`./overlays/hotfix.md`](./overlays/hotfix.md) (`OVR-HFX.07`) instead of the full 71-item `CORE-T*` suite.
 
 ---
 
