@@ -1,0 +1,33 @@
+---
+title: "Checklist Criteria Index"
+document_type: reference
+category: "01-development-and-engineering"
+status: proposed
+owner: null
+last_reviewed: null
+related_documents:
+  - "../README.md"
+  - "../core.md"
+  - "../findings.md"
+  - "./core-sec.md"
+  - "./mod-db.md"
+  - "./web-seo.md"
+  - "./type-ai-applications-and-agents.md"
+---
+
+# Checklist Criteria Index
+
+> [!NOTE]
+> **Candidate Practice / Proposed Scaffolding (DRAFT):** Background criteria explaining *why* each checklist item is required and *what* objectively satisfies it. Not approved policy until marked `status: approved`.
+
+---
+
+## Stage 2 Pilot Criteria Files
+- [`core-sec.md`](./core-sec.md) — Core Section 4: Security (`CORE-SEC.01`–`CORE-SEC.20`)
+- [`mod-db.md`](./mod-db.md) — Module: Database and Data (`MOD-DB.01`–`MOD-DB.21`)
+- [`web-seo.md`](./web-seo.md) — Type Web Section 4: Technical SEO (`WEB-SEO.01`–`WEB-SEO.22`)
+- [`type-ai-applications-and-agents.md`](./type-ai-applications-and-agents.md) — Type: AI Applications and Agents (`AIA-SCP`–`AIA-HND`, unified 44 criteria entries covering `AIA-EVL`, `AIA-TLS`, `AIA-INJ`, `AIA-ARC`, `AIA-RAG`, and `AIA-OBS.01`)
+- [`mobile-sec.md`](./mobile-sec.md), [`mobile-prv.md`](./mobile-prv.md), [`mobile-rel.md`](./mobile-rel.md) — Type: Mobile Applications (`MOB-SEC`, `MOB-PRV`, `MOB-REL` Pilot)
+- [`../testing/criteria/README.md`](../testing/criteria/README.md) — Core Testing (`CORE-T*`, all 12 parts, 71 entries)
+
+*(Remaining Core, Module, and Type criteria files will be added in Stage 3.)*

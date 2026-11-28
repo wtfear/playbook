@@ -40,7 +40,7 @@ How should a small technical agency govern risks, safety, and reliability when b
 
 ## 4. Evaluation for Our Agency Context
 
-- **Relevance to a 1–3 Person Agency:**
+- **Relevance to a 20-Member Agency:**
   - Highly actionable: gives the agency an objective structure to explain AI safety to non-technical clients and prevent runaway LLM costs.
 - **Trade-offs & Heavyweight Pitfalls:**
   - Avoid 50-page enterprise compliance filings. Distill NIST guidance into a 5-question pre-flight intake checklist and deterministic code-level guardrails.

@@ -41,7 +41,7 @@ When building public-facing web applications, e-commerce storefronts, or marketi
 
 ## 4. Evaluation for Our Agency Context
 
-- **Relevance to a 1–3 Person Agency:**
+- **Relevance to a 20-Member Agency:**
   - Essential: Prevents shipping client websites that fail to appear on Google because they were built as unrendered client-side SPAs.
 - **Trade-offs & Heavyweight Pitfalls:**
   - Engineering must never promise guaranteed organic search ranking positions in client SOWs (ranking depends on marketing and competition).

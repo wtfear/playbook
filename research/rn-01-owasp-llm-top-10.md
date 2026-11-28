@@ -38,7 +38,7 @@ What are the definitive vulnerability vectors in applications integrating founda
 
 ## 4. Evaluation for Our Agency Context
 
-- **Relevance to a 1–3 Person Agency:**
+- **Relevance to a 20-Member Agency:**
   - Essential: Every client requesting an AI bot or RAG tool must have defenses against prompt injection, token budget exhaustion, and data leakage.
 - **Trade-offs & Heavyweight Pitfalls:**
   - Avoid complex enterprise security gateways that add 2+ seconds of latency to every chat response. Use lightweight local schema validation and rate limiting.

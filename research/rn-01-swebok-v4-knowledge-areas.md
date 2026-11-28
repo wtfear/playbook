@@ -52,11 +52,11 @@ What external professional standard validates that our Category 01 architecture 
 
 ## 4. Evaluation for Our Agency Context
 
-- **Relevance to a 1–3 Person Agency:**
+- **Relevance to a 20-Member Agency:**
   - Validates that our Layer 1 standards (`04-engineering-standards/`) map directly to recognized engineering disciplines without artificial bloat.
   - Confirms the necessity of having explicit standards for architecture styles, operations, and security.
 - **Trade-offs & Heavyweight Pitfalls:**
-  - SWEBOK's comprehensive formalisms (e.g., formal IEEE specification documents, multi-committee review boards) are designed for defense, aerospace, and large enterprise. For a boutique agency, practices must be distilled into lightweight, automated CI/CD checks and concise ADRs.
+  - SWEBOK's comprehensive formalisms (e.g., formal IEEE specification documents, multi-committee review boards) are designed for defense, aerospace, and large enterprise. For a 20-member agency, practices must be distilled into lightweight, automated CI/CD checks, two-person peer reviews across squads, and concise ADRs.
 
 ## 5. Candidate Practices Proposed for Consideration
 
