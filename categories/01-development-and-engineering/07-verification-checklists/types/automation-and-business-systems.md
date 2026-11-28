@@ -8,7 +8,7 @@ last_reviewed: null
 related_documents:
   - "../README.md"
   - "../core.md"
-  - "./ai-agents.md"
+  - "./ai-applications-and-agents.md"
   - "../modules/third-party-integrations.md"
   - "../modules/email-sms-and-messaging.md"
   - "../modules/backend-and-apis.md"
@@ -36,7 +36,7 @@ related_documents:
 | Hosting, environments, source control, secrets | [`../core.md`](../core.md) (`CORE-HST`, `CORE-ENV`) |
 | Testing, acceptance, release, operation, handover, maintenance | [`../core.md`](../core.md) (`CORE-TST`, `CORE-UAT`, `CORE-RLS`, `CORE-OPS`, `CORE-DOC`, `CORE-MNT`) |
 | AI-assisted development of the project itself | [`../core.md`](../core.md) (`CORE-AID`) |
-| Steps that use a language model | [`./ai-agents.md`](./ai-agents.md) (`AIA-*`) |
+| Steps that use a language model | [`./ai-applications-and-agents.md`](./ai-applications-and-agents.md) (`AIA-*`) |
 
 Skip the web-only sections (UX, SEO, CMS, domain pages) unless the project has a web interface. Where two files cover the same topic, the stricter requirement wins.
 
@@ -248,14 +248,14 @@ Where another part of the agency decides a rule (Legal, Finance, Sales, Project 
 
 *What this verifies: that language-model steps cannot send wrong or manipulated results straight into business systems.*
 
-**Source playbooks:** [`ai-applications-and-agents.md`](../../02-service-specialties/ai-applications-and-agents.md) (Sec 2–4), [`llmops-and-model-governance.md`](../../04-engineering-standards/llmops-and-model-governance.md) (Sec 2), [`./ai-agents.md`](./ai-agents.md).
+**Source playbooks:** [`ai-applications-and-agents.md`](../../02-service-specialties/ai-applications-and-agents.md) (Sec 2–4), [`llmops-and-model-governance.md`](../../04-engineering-standards/llmops-and-model-governance.md) (Sec 2), [`./ai-applications-and-agents.md`](./ai-applications-and-agents.md).
 
 - [ ] **C:AISTEP** `AUT-AIS.01` The AI step's output is checked or validated before any later step acts on it
 - [ ] **C:AISTEP** `AUT-AIS.02` Important decisions or irreversible actions based on AI output pass through a person or a fixed rule
 - [ ] **C:AISTEP** `AUT-AIS.03` Text the AI processes (emails, documents, messages) treated as untrusted, so it cannot give the workflow instructions
 - [ ] **C:AISTEP** `AUT-AIS.04` Cost limit per run and a fallback when the model fails or is unavailable
 - [ ] **C:AISTEP** `AUT-AIS.05` Accuracy measured on a set of real examples, and re-measured when the prompt or model changes
-- [ ] **C:AISTEP** `AUT-AIS.06` Remaining AI checks completed in [`./ai-agents.md`](./ai-agents.md)
+- [ ] **C:AISTEP** `AUT-AIS.06` Remaining AI checks completed in [`./ai-applications-and-agents.md`](./ai-applications-and-agents.md)
 
 ## 11. Testing and rollout
 

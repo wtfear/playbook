@@ -30,13 +30,13 @@ related_documents:
 | `WEB` | Web UI deliverable | `CORE-TQLT.02` (compatibility), `CORE-TQLT.03` (accessibility) | Aligns with `types/web.md` |
 | `MOBILE` | Mobile app deliverable | `CORE-TCHG.06` (in-place upgrade), `CORE-TCHG.07` | Aligns with `types/mobile.md` |
 | `SAAS` | Multi-tenant SaaS product | Matrix SaaS column | Aligns with `types/saas.md` |
-| `AI` | AI / LLM features or agents | `CORE-TQLT.11` (cost/safety), `CORE-TDOM.03` (evals/red-team) | Shared with `MOD-AI` / `types/ai-agents.md` |
+| `AI` | AI / LLM features or agents | `CORE-TQLT.11` (cost/safety), `CORE-TDOM.03` (evals/red-team) | Shared with `MOD-AI` / `types/ai-applications-and-agents.md` |
 | `ML` | Custom ML model deployment | `CORE-TDOM.05` (leakage/drift/fairness) | Core-testing / Data-ML specific |
 | `AUTOMATION` | Workflow / business automation | `CORE-TDOM.04` (failure paths/shadow mode) | Aligns with `types/automation-and-business-systems.md` |
 | `DATA` | Data pipeline / warehouse / BI | `CORE-TDOM.05` (freshness/completeness/reconciliation) | Aligns with `data-engineering-and-analytics.md` |
 | `CLOUD` | Custom cloud / IaC / containers | `CORE-TSTA.05` (IaC/container scan), `CORE-TDOM.06` (drift/certs) | Aligns with `cloud-and-platform-engineering.md` |
 | `DESKTOP` | Desktop application deliverable | `CORE-TDOM.07` (packaging/signing/auto-update) | Aligns with `desktop-applications.md` |
-| `REGULATED` | Regulated domain (health/finance/etc.) | Matrix Safety/DAST/Pen-test triggers | Shared with `types/saas.md` / `types/ai-agents.md` |
+| `REGULATED` | Regulated domain (health/finance/etc.) | Matrix Safety/DAST/Pen-test triggers | Shared with `types/saas.md` / `types/ai-applications-and-agents.md` |
 | `MIGRATION` | Replaces or migrates live system | Matrix Migration column, parity & redirect checks | Shared cross-checklist flag |
 | `TAKEOVER` | Existing/legacy codebase takeover | `CORE-TDES.05` (characterisation tests) | Engagement-pattern trigger |
 | `PROTOTYPE` | Prototype / MVP / POC | Matrix Prototype column (`CORE-TSTR.04` exclusions) | Engagement-pattern trigger |

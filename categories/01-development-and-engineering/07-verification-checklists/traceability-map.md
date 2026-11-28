@@ -31,7 +31,7 @@ related_documents:
 | `02-service-specialties/e-commerce-and-transactional-web.md` | Sec 2–5: PCI SAQ-A, webhooks, inventory | `MOD-PAY` |
 | `02-service-specialties/low-code-and-cms-platforms.md` | Sec 2–5: CMS rubric, export, roles | `WEB-CMS`, `MOD-DB` |
 | `02-service-specialties/messaging-bots-and-conversational-agents.md` | Sec 2–5: Webhooks, dedup, HITL, rate limits | `MOD-MSG`, `MOD-API` |
-| `02-service-specialties/ai-applications-and-agents.md` | Sec 2–5: Prompt injection, HITL, evals | `MOD-AI`, [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md), [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-*`) |
+| `02-service-specialties/ai-applications-and-agents.md` | Sec 2–5: Prompt injection, HITL, evals | `MOD-AI`, [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-*`) |
 | `02-service-specialties/backend-apis-and-integrations.md` | Sec 2–5: Versioning, queues, webhooks | `MOD-API`, `MOD-INT` |
 | `02-service-specialties/mobile-applications.md` | Sec 2–5: Signing, store review, offline | [`types/mobile.md`](./types/mobile.md) (`MOB-*`) |
 | `02-service-specialties/automation-and-business-systems.md` | Sec 2–5: Credentials, alerts, rate limits | [`types/automation-and-business-systems.md`](./types/automation-and-business-systems.md) (`AUT-*`) |

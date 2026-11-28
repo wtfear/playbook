@@ -83,10 +83,25 @@ All `143` items in `types/mobile.md` were preserved intact with mobile-specific 
 - **`MOD-MSG` vs. `MOB-PSH`:** Distinct messaging channels (`MOD-MSG` covers email/SMS/WhatsApp; `MOB-PSH` covers APNs/FCM push notifications, token lifecycle, lock-screen privacy, and deep-link routing).
 - **`CORE-OPS` / `CORE-TST` vs. `MOB-MNT` / `MOB-TST`:** `MOB-MNT.01` (`extends CORE-OPS.01, CORE-OPS.02` — mobile crash reporting & release health alerts), `MOB-MNT.04` (`extends CORE-SEC.08, CORE-OPS.07` — scheduled SDK/dependency updates), and `MOB-TST.01` (`extends CORE-TST` — real-device matrix, install/upgrade/reinstall, permissions, offline, release build testing).
 
-## 10. AI Agents & Automation Checklists Stage 1 Pilot Findings (`types/ai-agents.md`, `types/automation-and-business-systems.md`)
-- **`AIA-*` ID Collision Between Two AI Type Files:** `types/ai-applications-and-agents.md` (already on `checklist-system`, 15 items) and `types/ai-agents.md` (imported from `archive/ai-agents-development-checklist.md`, 141 items) both use the `AIA-` prefix and share `AIA-ARC.01`–`05` and `AIA-RAG.01`–`05` IDs with different item texts. Both files are preserved untouched under Safety Rule 2 (no renumbering/deletion); founders should decide whether `types/ai-agents.md` supersedes `types/ai-applications-and-agents.md`.
-- **`MOD-AI` Replacement Note:** `types/ai-agents.md` replaces `modules/ai-features.md` (`MOD-AI`, migrated from Web Section 28) for AI-centred projects; `MOD-AI.01`–`15` overlap with `AIA-ARC`, `AIA-TLS`, `AIA-INJ`, `AIA-RAG`, `AIA-PRV`, `AIA-REL`, and `AIA-EVL`.
-- **Flag Registry Notes (`MULTICLIENT` vs. `MULTITENANT`, `REGULATED`):** `REGULATED` is shared between `types/saas.md` (`SAAS-DLC.07`, `SAAS-ENT.05`) and `types/ai-agents.md` (`AIA-PRV.07`). `MULTICLIENT` (`AUT-MCL.01`–`06` for agency-hosted multi-client automation workspaces) is kept distinct from `MULTITENANT` (`MOD-MTN` / `AIA-RAG.06` / `AIA-REL.08` for multi-tenant SaaS/AI apps).
+## 10. AI Agents & Automation Checklists Stage 1 Pilot Findings (`types/ai-applications-and-agents.md`, `types/automation-and-business-systems.md`)
+- **`AIA-*` Single-Home Merge (RESOLVED on `checklist-unified`):** `types/ai-agents.md` (141 items across 16 sections) and `types/ai-applications-and-agents.md` (15 items across 3 sections) were unified into [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (**143 unique items**) and [`criteria/type-ai-applications-and-agents.md`](./criteria/type-ai-applications-and-agents.md) (**44 criteria entries**, preserving all 34 Stage 1 Pilot entries from `type-ai-agents.md` plus all unique/enriched `AIA-ARC`, `AIA-RAG`, and `AIA-OBS.01` entries), and the duplicate `types/ai-agents.md` and `criteria/type-ai-agents.md` files were removed. Exact item merge mapping from the prior 15-item `ai-applications-and-agents.md`:
+  - `AIA-ARC.01` (prompting vs. RAG vs. fine-tuning) -> `AIA-ARC.10` (**M**, unique item preserved)
+  - `AIA-ARC.02` (structured output validation) -> merged into `AIA-ARC.04` (**M**)
+  - `AIA-ARC.03` (HITL approval for high-impact actions) -> merged into `AIA-TLS.09` (**C:WRITE**) & `AIA-HUM.01` (**M**)
+  - `AIA-ARC.04` (vector DB & indexing architecture, `ENG-Q16`) -> `AIA-RAG.13` (**C:RAG**, unique item preserved)
+  - `AIA-ARC.05` (tiered model routing) -> merged into `AIA-ARC.09` (**O**)
+  - `AIA-RAG.01` (chunking & metadata schema) -> merged into `AIA-RAG.02` (**C:RAG**)
+  - `AIA-RAG.02` (embedding pinning & re-indexing) -> merged into `AIA-RAG.03` (**C:RAG**)
+  - `AIA-RAG.03` (source citations & provenance) -> merged into `AIA-RAG.07` (**C:RAG**)
+  - `AIA-RAG.04` (RAG Triad retrieval quality evaluation) -> merged into `AIA-RAG.04` (**C:RAG**)
+  - `AIA-RAG.05` (hybrid search / reranking) -> merged into `AIA-RAG.11` (**O**)
+  - `AIA-AGT.01` (max steps, recursion, timeout) -> merged into `AIA-TLS.05` (**C:TOOLS**)
+  - `AIA-AGT.02` (tool schema validation, sandbox, scoped credentials) -> merged into `AIA-TLS.01`, `AIA-TLS.02`, `AIA-TLS.13` (**C:TOOLS**)
+  - `AIA-AGT.03` (tool action audit log) -> merged into `AIA-TLS.07` (**C:TOOLS**)
+  - `AIA-AGT.04` (golden eval + adversarial injection tests) -> merged into `AIA-EVL.01` (**M**) & `AIA-INJ.06` (**C:UNTRUSTED**)
+  - `AIA-AGT.05` (tracing spans: prompt versions, context IDs, tokens, latency) -> merged into `AIA-OBS.01` (**M**)
+- **`MOD-AI` Replacement Note:** `types/ai-applications-and-agents.md` supersedes `modules/ai-features.md` (`MOD-AI`, migrated from Web Section 28) for AI-centred projects; `MOD-AI.01`–`15` remain cross-referenced where relevant (`AIA-ARC`, `AIA-TLS`, `AIA-INJ`, `AIA-RAG`, `AIA-PRV`, `AIA-REL`, `AIA-EVL`).
+- **Flag Registry Notes (`MULTICLIENT` vs. `MULTITENANT`, `REGULATED`):** `REGULATED` is shared between `types/saas.md` (`SAAS-DLC.07`, `SAAS-ENT.05`) and `types/ai-applications-and-agents.md` (`AIA-PRV.07`). `MULTICLIENT` (`AUT-MCL.01`–`06` for agency-hosted multi-client automation workspaces) is kept distinct from `MULTITENANT` (`MOD-MTN` / `AIA-RAG.06` / `AIA-REL.08` for multi-tenant SaaS/AI apps).
 - **Stage 1 Pilot GAPs (`AIA-EVL`, `AIA-TLS`, `AIA-INJ`):** Repo is silent on human sample calibration of evals (`AIA-EVL.04`), prompt/eval split hygiene (`AIA-EVL.06`), LLM-as-judge calibration (`AIA-EVL.09`), agent dry-run mode (`AIA-TLS.11`), reversible action undo (`AIA-TLS.14`), and the explicit three-leg exfiltration check (`AIA-INJ.03`).
 - **Missing Playbook Standards for Remaining AI/Automation Sections:** Category 01 has no dedicated standard yet for agent memory (`AIA-MEM`) or voice AI / telephony (`AIA-VOI`).
 - **Unmerged Branch Note:** `checklist-mobile` (`67546a7`) and `checklist-system` (`907f286`) are unmerged; `checklist-ai-automation` was branched from `checklist-system` per user direction.

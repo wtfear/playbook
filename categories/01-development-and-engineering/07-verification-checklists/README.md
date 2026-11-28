@@ -106,15 +106,15 @@ To assemble a project's verification checklist by hand:
 | `WEBVIEW` | Mobile app embeds web content (`types/mobile.md`) | [`types/mobile.md`](./types/mobile.md) (`MOB-SEC.11`) |
 | `DEEPLINKS` | Mobile app opens from deep links or inter-app requests (`types/mobile.md`) | [`types/mobile.md`](./types/mobile.md) (`MOB-SEC.10`, `MOB-TST.09`) |
 | `MINORS` | Mobile app may be used by children (`types/mobile.md`) | [`types/mobile.md`](./types/mobile.md) (`MOB-PRV.09`) |
-| `TOOLS` | AI system can call tools or APIs (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-EVL.07`, `AIA-TLS`) |
-| `WRITE` | AI system can change data, send messages, or spend money (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-TLS.09`–`12`, `AIA-TST.06`) |
-| `RAG` | Answers draw on stored documents or a knowledge base (`types/ai-agents.md`, `types/ai-applications-and-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-RAG`, `AIA-EVL.08`) & [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) |
-| `UNTRUSTED` | AI reads content outsiders can write (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-INJ.01`–`07`) |
-| `AUTONOMOUS` | AI runs without a person watching each step (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-HUM.05`) |
-| `MULTIAGENT` | Several AI agents cooperate (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-MAG`) |
-| `MEMORY` | AI remembers information between sessions (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-MEM`) |
-| `VOICE` | AI speaks or listens on calls/voice assistants (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-VOI`, `AIA-PRV.08`) |
-| `CUSTOMERFACING` | End customers talk to the AI directly (`types/ai-agents.md`) | [`types/ai-agents.md`](./types/ai-agents.md) (`AIA-PRV.05`–`06`) |
+| `TOOLS` | AI system can call tools or APIs (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-EVL.07`, `AIA-TLS`) |
+| `WRITE` | AI system can change data, send messages, or spend money (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-TLS.09`–`12`, `AIA-TST.06`) |
+| `RAG` | Answers draw on stored documents or a knowledge base (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-RAG`, `AIA-EVL.08`) |
+| `UNTRUSTED` | AI reads content outsiders can write (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-INJ.01`–`07`) |
+| `AUTONOMOUS` | AI runs without a person watching each step (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-HUM.05`) |
+| `MULTIAGENT` | Several AI agents cooperate (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-MAG`) |
+| `MEMORY` | AI remembers information between sessions (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-MEM`) |
+| `VOICE` | AI speaks or listens on calls/voice assistants (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-VOI`, `AIA-PRV.08`) |
+| `CUSTOMERFACING` | End customers talk to the AI directly (`types/ai-applications-and-agents.md`) | [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA-PRV.05`–`06`) |
 | `LOWCODE` | Built in a low-code or no-code automation platform (`types/automation-and-business-systems.md`) | [`types/automation-and-business-systems.md`](./types/automation-and-business-systems.md) (`AUT-DES.01`) |
 | `CUSTOMCODE` | Automation built as custom scripts or services (`types/automation-and-business-systems.md`) | [`types/automation-and-business-systems.md`](./types/automation-and-business-systems.md) (`AUT-TST.09`) |
 | `SCHEDULED` | Automation runs on a schedule (`types/automation-and-business-systems.md`) | [`types/automation-and-business-systems.md`](./types/automation-and-business-systems.md) (`AUT-REL.10`) |
@@ -165,8 +165,7 @@ To assemble a project's verification checklist by hand:
 - [`types/web.md`](./types/web.md) (`WEB`) — Web Applications & Websites
 - [`types/saas.md`](./types/saas.md) (`SAAS`) — SaaS Products (multi-tenancy, subscriptions, operations, enterprise readiness)
 - [`types/mobile.md`](./types/mobile.md) (`MOB`) — Mobile Applications (iOS, Android, cross-platform)
-- [`types/ai-agents.md`](./types/ai-agents.md) (`AIA`) — AI Applications and Agents (16-section comprehensive checklist; criteria pilot in [`criteria/type-ai-agents.md`](./criteria/type-ai-agents.md))
-- [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA`) — AI Applications and Agents (Stage 2 concise specialty delta)
+- [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA`) — AI Applications and Agents (unified 16-section, 143-item checklist; criteria in [`criteria/type-ai-applications-and-agents.md`](./criteria/type-ai-applications-and-agents.md))
 - [`types/automation-and-business-systems.md`](./types/automation-and-business-systems.md) (`AUT`) — Automation and Business Systems (14-section checklist; criteria pending Stages 2–3)
 - `data-engineering-and-analytics.md` (`DAT`), `cloud-and-platform-engineering.md` (`CLD`), `desktop-applications.md` (`DSK`), `backend-apis-and-integrations.md` (`API`) — *Pending Stage 3*
 
