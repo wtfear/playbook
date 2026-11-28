@@ -52,7 +52,7 @@ To assemble a project's verification checklist by hand:
 ## 3. ID Scheme & Tag Meanings
 
 - **ID Format:** `{LAYER}-{AREA}.{NN}` (for example `CORE-SEC.03`, `MOD-DB.05`, `WEB-SEO.04`). IDs are never reused or renumbered.
-- **Layer Codes:** `CORE` (Universal), `MOD` (Feature Modules), `WEB` (Web), `SAAS` (SaaS), `MOB` (Mobile), `API` (Backend APIs & Integrations), `AUT` (Automation & Business Systems), `AIA` (AI Applications & Agents), `DAT` (Data Engineering & Analytics), `CLD` (Cloud & Platform), `DSK` (Desktop).
+- **Layer Codes:** `CORE` (Universal), `MOD` (Feature Modules), `WEB` (Web), `SAAS` (SaaS), `MOB` (Mobile), `BAPI` (Backend & APIs), `AUT` (Automation & Business Systems), `AIA` (AI Applications & Agents), `DAT` (Data Engineering & Analytics), `CLD` (Cloud & Platform), `DSK` (Desktop).
 
 | Tag | Meaning |
 | :--- | :--- |
@@ -137,6 +137,12 @@ To assemble a project's verification checklist by hand:
 | `DESKTOP` | Desktop application deliverable | [`testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-TDOM.07`) |
 | `TAKEOVER` | Engagement pattern: existing/legacy codebase takeover | [`testing/core-testing-checklist.md`](./testing/core-testing-checklist.md) (`CORE-TDES.05`) |
 | `PROTOTYPE` | Engagement pattern: prototype / MVP / POC | [`testing/testing-matrix.md`](./testing/testing-matrix.md) & `CORE-TSTR.04` |
+| `GRAPHQL` | Service exposes a GraphQL API (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-SEC.05`) |
+| `GRPC` | Service exposes gRPC endpoints (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-SEC.06`) |
+| `REALTIME` | Service uses WebSockets or Server-Sent Events (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-RT.01`–`05`) |
+| `QUEUES` | Service uses async message queues or background workers (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-ASY.01`–`02`) |
+| `WEBHOOKS-OUT` | Service delivers outgoing webhooks to consumer URLs (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-ASY.04`) |
+| `S2S-AUTH` | Service authenticates service-to-service or machine callers (`types/backend-and-apis.md`) | [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI-SEC.02`–`03`) |
 
 ---
 
@@ -167,7 +173,8 @@ To assemble a project's verification checklist by hand:
 - [`types/mobile.md`](./types/mobile.md) (`MOB`) — Mobile Applications (iOS, Android, cross-platform)
 - [`types/ai-applications-and-agents.md`](./types/ai-applications-and-agents.md) (`AIA`) — AI Applications and Agents (unified 16-section, 143-item checklist; criteria in [`criteria/type-ai-applications-and-agents.md`](./criteria/type-ai-applications-and-agents.md))
 - [`types/automation-and-business-systems.md`](./types/automation-and-business-systems.md) (`AUT`) — Automation and Business Systems (14-section checklist; criteria pending Stages 2–3)
-- `data-engineering-and-analytics.md` (`DAT`), `cloud-and-platform-engineering.md` (`CLD`), `desktop-applications.md` (`DSK`), `backend-apis-and-integrations.md` (`API`) — *Pending Stage 3*
+- [`types/backend-and-apis.md`](./types/backend-and-apis.md) (`BAPI`) — Backend and APIs (6-section, 35-item standalone API/backend checklist; 1-to-1 criteria in [`criteria/type-backend-and-apis.md`](./criteria/type-backend-and-apis.md))
+- `data-engineering-and-analytics.md` (`DAT`), `cloud-and-platform-engineering.md` (`CLD`), `desktop-applications.md` (`DSK`) — *Pending Stage 3*
 
 ### Criteria (`criteria/`)
 - [`criteria/README.md`](./criteria/README.md) — Criteria index (Stage 2 Pilot complete: [`core-sec.md`](./criteria/core-sec.md), [`mod-db.md`](./criteria/mod-db.md), [`web-seo.md`](./criteria/web-seo.md), [`type-ai-applications-and-agents.md`](./criteria/type-ai-applications-and-agents.md); remaining criteria pending Stage 3)
