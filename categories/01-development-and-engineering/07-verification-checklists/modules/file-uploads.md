@@ -27,6 +27,6 @@ Verifies type/size limits, server-side content verification, safe object storage
 
 **Source playbooks:** [`validation-across-lifecycle.md`](../../04-engineering-standards/validation-across-lifecycle.md) (Sec 2 & 5), [`api-and-integration-engineering.md`](../../04-engineering-standards/api-and-integration-engineering.md) (Sec 3, Object Storage).
 
-- [ ] **C:UPLOADS** `MOD-UPL.01` Uploads limited by type and size, content checked on the server, stored outside the web root or in private storage, never executed
-- [ ] **O** `MOD-UPL.02` Pre-signed upload URLs with short expiration used for large media so files do not stream through application API servers
-- [ ] **O** `MOD-UPL.03` Malware/antivirus scanning on untrusted user uploads where risk warrants it
+- [ ] **C:UPLOADS** `MOD-UPL.01` Uploads limited by type and size, content checked on the server, stored outside the web root or in private storage, never executed - [criteria](../criteria/mod-upl.md#mod-upl01)
+- [ ] **O** `MOD-UPL.02` Pre-signed upload URLs with short expiration used for large media so files do not stream through application API servers - [criteria](../criteria/mod-upl.md#mod-upl02)
+- [ ] **O** `MOD-UPL.03` Malware/antivirus scanning on untrusted user uploads where risk warrants it - [criteria](../criteria/mod-upl.md#mod-upl03)

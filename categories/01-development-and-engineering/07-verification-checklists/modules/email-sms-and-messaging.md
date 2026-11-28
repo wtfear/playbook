@@ -27,15 +27,15 @@ Verifies reputable ESP usage, DNS authentication (SPF, DKIM, DMARC), sender iden
 
 **Source playbooks:** [`api-and-integration-engineering.md`](../../04-engineering-standards/api-and-integration-engineering.md) (Sec 3), [`messaging-bots-and-conversational-agents.md`](../../02-service-specialties/messaging-bots-and-conversational-agents.md) (Sec 2 & 7), [`coverage-gap-register.md`](../../coverage-gap-register.md) (GAP-09).
 
-- [ ] **C:EMAIL** `MOD-MSG.01` Transactional email sent through a reputable provider, not the web server's own mail
-- [ ] **C:EMAIL** `MOD-MSG.02` SPF, DKIM, and DMARC records set for the sending domain and verified
-- [ ] **C:EMAIL** `MOD-MSG.03` Sender and reply-to addresses set deliberately
-- [ ] **C:EMAIL** `MOD-MSG.04` Forms that send email cannot be abused for header injection or spam relay
-- [ ] **C:EMAIL** `MOD-MSG.05` Bounces and complaints handled
-- [ ] **C:EMAIL** `MOD-MSG.06` Messages sent through a queue with retries
-- [ ] **C:EMAIL** `MOD-MSG.07` Emails tested in major mail clients and checked for spam-folder delivery
-- [ ] **C:EMAIL** `MOD-MSG.08` Emails and notifications tested end to end
-- [ ] **C:EMAIL** `MOD-MSG.09` Unsubscribe and consent handled for marketing messages (Legal decides the rules)
-- [ ] **C:EMAIL** `MOD-MSG.10` Messaging platform terms understood (for example WhatsApp Business template approval)
-- [ ] **O** `MOD-MSG.11` Branded email templates tested across clients
-- [ ] **O** `MOD-MSG.12` Dashboard or alerts on sending reputation
+- [ ] **C:EMAIL** `MOD-MSG.01` Transactional email sent through a reputable provider, not the web server's own mail - [criteria](../criteria/mod-msg.md#mod-msg01)
+- [ ] **C:EMAIL** `MOD-MSG.02` SPF, DKIM, and DMARC records set for the sending domain and verified - [criteria](../criteria/mod-msg.md#mod-msg02)
+- [ ] **C:EMAIL** `MOD-MSG.03` Sender and reply-to addresses set deliberately - [criteria](../criteria/mod-msg.md#mod-msg03)
+- [ ] **C:EMAIL** `MOD-MSG.04` Forms that send email cannot be abused for header injection or spam relay - [criteria](../criteria/mod-msg.md#mod-msg04)
+- [ ] **C:EMAIL** `MOD-MSG.05` Bounces and complaints handled - [criteria](../criteria/mod-msg.md#mod-msg05)
+- [ ] **C:EMAIL** `MOD-MSG.06` Messages sent through a queue with retries - [criteria](../criteria/mod-msg.md#mod-msg06)
+- [ ] **C:EMAIL** `MOD-MSG.07` Emails tested in major mail clients and checked for spam-folder delivery - [criteria](../criteria/mod-msg.md#mod-msg07)
+- [ ] **C:EMAIL** `MOD-MSG.08` Emails and notifications tested end to end - [criteria](../criteria/mod-msg.md#mod-msg08)
+- [ ] **C:EMAIL** `MOD-MSG.09` Unsubscribe and consent handled for marketing messages (Legal decides the rules) - [criteria](../criteria/mod-msg.md#mod-msg09)
+- [ ] **C:EMAIL** `MOD-MSG.10` Messaging platform terms understood (for example WhatsApp Business template approval) - [criteria](../criteria/mod-msg.md#mod-msg10)
+- [ ] **O** `MOD-MSG.11` Branded email templates tested across clients - [criteria](../criteria/mod-msg.md#mod-msg11)
+- [ ] **O** `MOD-MSG.12` Dashboard or alerts on sending reputation - [criteria](../criteria/mod-msg.md#mod-msg12)
