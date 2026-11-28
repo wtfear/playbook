@@ -239,14 +239,14 @@ Verifies staging UAT against acceptance criteria, tracked feedback resolution, c
 
 **Source playbooks:** [`08-verification-and-client-acceptance.md`](../03-delivery-lifecycle/08-verification-and-client-acceptance.md) (Sec 2), [`validation-across-lifecycle.md`](../04-engineering-standards/validation-across-lifecycle.md) (Sec 1 & 2).
 
-- [ ] **M** `CORE-UAT.01` Client reviews on staging against the acceptance criteria
-- [ ] **M** `CORE-UAT.02` Feedback rounds tracked; each item fixed, deferred, or rejected with a reason
-- [ ] **M** `CORE-UAT.03` Client confirms content, legal pages, and contact details are correct
-- [ ] **M** `CORE-UAT.04` Client confirms analytics, forms, and notifications reach the right inboxes and accounts
-- [ ] **M** `CORE-UAT.05` New requests during acceptance logged as change requests (Project Delivery manages them)
-- [ ] **M** `CORE-UAT.06` Written sign-off recorded before go-live
-- [ ] **O** `CORE-UAT.07` Recorded demo or walkthrough for stakeholders who cannot attend
-- [ ] **O** `CORE-UAT.08` Short pilot with a few real users
+- [ ] **M** `CORE-UAT.01` Client reviews on staging against the acceptance criteria - [criteria](./criteria/core-uat.md#core-uat01)
+- [ ] **M** `CORE-UAT.02` Feedback rounds tracked; each item fixed, deferred, or rejected with a reason - [criteria](./criteria/core-uat.md#core-uat02)
+- [ ] **M** `CORE-UAT.03` Client confirms content, legal pages, and contact details are correct - [criteria](./criteria/core-uat.md#core-uat03)
+- [ ] **M** `CORE-UAT.04` Client confirms analytics, forms, and notifications reach the right inboxes and accounts - [criteria](./criteria/core-uat.md#core-uat04)
+- [ ] **M** `CORE-UAT.05` New requests during acceptance logged as change requests (Project Delivery manages them) - [criteria](./criteria/core-uat.md#core-uat05)
+- [ ] **M** `CORE-UAT.06` Written sign-off recorded before go-live - [criteria](./criteria/core-uat.md#core-uat06)
+- [ ] **O** `CORE-UAT.07` Recorded demo or walkthrough for stakeholders who cannot attend - [criteria](./criteria/core-uat.md#core-uat07)
+- [ ] **O** `CORE-UAT.08` Short pilot with a few real users - [criteria](./criteria/core-uat.md#core-uat08)
 
 ---
 
@@ -256,21 +256,21 @@ Verifies staging rehearsal, pre-release backup, migration dry-runs, feasible rol
 
 **Source playbooks:** [`09-release-readiness-and-deployment.md`](../03-delivery-lifecycle/09-release-readiness-and-deployment.md) (Sec 2), [`ci-cd-and-release-engineering.md`](../04-engineering-standards/ci-cd-and-release-engineering.md) (Sec 3–5).
 
-- [ ] **M** `CORE-RLS.01` Release checklist run on staging first
-- [ ] **M** `CORE-RLS.02` Backup taken immediately before the release
-- [ ] **M** `CORE-RLS.03` Migrations rehearsed on a copy of production data
-- [ ] **M** `CORE-RLS.04` Rollback plan written and feasible within the release window
-- [ ] **M** `CORE-RLS.05` Production configuration and secrets verified; test keys replaced by live keys (payments, email, analytics)
-- [ ] **M** `CORE-RLS.06` Debug and test modes off; indexing allowed on production and robots.txt correct
-- [ ] **M** `CORE-RLS.07` Smoke tests on production straight after deploy (home page, forms, login, checkout where they apply)
-- [ ] **M** `CORE-RLS.08` Monitoring and alerts active before the launch is announced
-- [ ] **M** `CORE-RLS.09` Release version tagged and change notes written
-- [ ] **M** `CORE-RLS.10` A named person watching the site closely for the first days after launch
-- [ ] **C:MIGRATION** `CORE-RLS.11` Redirect map live and verified; DNS cutover checked from several locations
-- [ ] **O** `CORE-RLS.12` Release in a low-traffic window, with the client informed
-- [ ] **O** `CORE-RLS.13` Canary or blue-green release, or feature flags
-- [ ] **O** `CORE-RLS.14` Automated deployment pipeline with one-step rollback
-- [ ] **O** `CORE-RLS.15` Cache purge and warm-up plan
+- [ ] **M** `CORE-RLS.01` Release checklist run on staging first - [criteria](./criteria/core-rls.md#core-rls01)
+- [ ] **M** `CORE-RLS.02` Backup taken immediately before the release - [criteria](./criteria/core-rls.md#core-rls02)
+- [ ] **M** `CORE-RLS.03` Migrations rehearsed on a copy of production data - [criteria](./criteria/core-rls.md#core-rls03)
+- [ ] **M** `CORE-RLS.04` Rollback plan written and feasible within the release window - [criteria](./criteria/core-rls.md#core-rls04)
+- [ ] **M** `CORE-RLS.05` Production configuration and secrets verified; test keys replaced by live keys (payments, email, analytics) - [criteria](./criteria/core-rls.md#core-rls05)
+- [ ] **M** `CORE-RLS.06` Debug and test modes off; indexing allowed on production and robots.txt correct - [criteria](./criteria/core-rls.md#core-rls06)
+- [ ] **M** `CORE-RLS.07` Smoke tests on production straight after deploy (home page, forms, login, checkout where they apply) - [criteria](./criteria/core-rls.md#core-rls07)
+- [ ] **M** `CORE-RLS.08` Monitoring and alerts active before the launch is announced - [criteria](./criteria/core-rls.md#core-rls08)
+- [ ] **M** `CORE-RLS.09` Release version tagged and change notes written - [criteria](./criteria/core-rls.md#core-rls09)
+- [ ] **M** `CORE-RLS.10` A named person watching the site closely for the first days after launch - [criteria](./criteria/core-rls.md#core-rls10)
+- [ ] **C:MIGRATION** `CORE-RLS.11` Redirect map live and verified; DNS cutover checked from several locations - [criteria](./criteria/core-rls.md#core-rls11)
+- [ ] **O** `CORE-RLS.12` Release in a low-traffic window, with the client informed - [criteria](./criteria/core-rls.md#core-rls12)
+- [ ] **O** `CORE-RLS.13` Canary or blue-green release, or feature flags - [criteria](./criteria/core-rls.md#core-rls13)
+- [ ] **O** `CORE-RLS.14` Automated deployment pipeline with one-step rollback - [criteria](./criteria/core-rls.md#core-rls14)
+- [ ] **O** `CORE-RLS.15` Cache purge and warm-up plan - [criteria](./criteria/core-rls.md#core-rls15)
 
 ---
 
@@ -280,18 +280,18 @@ Verifies uptime alerts reaching a real responder, log/error visibility, off-syst
 
 **Source playbooks:** [`observability-and-operational-readiness.md`](../04-engineering-standards/observability-and-operational-readiness.md) (Sec 2–5), [`backup-recovery-and-incident-engineering.md`](../04-engineering-standards/backup-recovery-and-incident-engineering.md) (Sec 2), [`11-operation-maintenance-and-technical-closure.md`](../03-delivery-lifecycle/11-operation-maintenance-and-technical-closure.md) (Sec 2–5).
 
-- [ ] **M** `CORE-OPS.01` Uptime monitoring with alerts that reach a real person
-- [ ] **M** `CORE-OPS.02` Error tracking or log access to diagnose issues
-- [ ] **M** `CORE-OPS.03` Backups automated, stored separately from the live system, and restore proven by a test
-- [ ] **M** `CORE-OPS.04` Written steps to rebuild the system from scratch
-- [ ] **M** `CORE-OPS.05` Domain, SSL, hosting, and plugin renewal dates tracked with reminders
-- [ ] **M** `CORE-OPS.06` Alert recipients and escalation contacts written down
-- [ ] **M** `CORE-OPS.07` Security-update process defined for the platform and dependencies
-- [ ] **M** `CORE-OPS.08` Log retention and access limits defined; logs hold no secrets
-- [ ] **O** `CORE-OPS.09` Performance and cloud-cost monitoring with alerts
-- [ ] **O** `CORE-OPS.10` Status page for clients
-- [ ] **O** `CORE-OPS.11` Automated checks of key journeys in production
-- [ ] **O** `CORE-OPS.12` Disaster-recovery rehearsal (billable SOW add-on when contracted)
+- [ ] **M** `CORE-OPS.01` Uptime monitoring with alerts that reach a real person - [criteria](./criteria/core-ops.md#core-ops01)
+- [ ] **M** `CORE-OPS.02` Error tracking or log access to diagnose issues - [criteria](./criteria/core-ops.md#core-ops02)
+- [ ] **M** `CORE-OPS.03` Backups automated, stored separately from the live system, and restore proven by a test - [criteria](./criteria/core-ops.md#core-ops03)
+- [ ] **M** `CORE-OPS.04` Written steps to rebuild the system from scratch - [criteria](./criteria/core-ops.md#core-ops04)
+- [ ] **M** `CORE-OPS.05` Domain, SSL, hosting, and plugin renewal dates tracked with reminders - [criteria](./criteria/core-ops.md#core-ops05)
+- [ ] **M** `CORE-OPS.06` Alert recipients and escalation contacts written down - [criteria](./criteria/core-ops.md#core-ops06)
+- [ ] **M** `CORE-OPS.07` Security-update process defined for the platform and dependencies - [criteria](./criteria/core-ops.md#core-ops07)
+- [ ] **M** `CORE-OPS.08` Log retention and access limits defined; logs hold no secrets - [criteria](./criteria/core-ops.md#core-ops08)
+- [ ] **O** `CORE-OPS.09` Performance and cloud-cost monitoring with alerts - [criteria](./criteria/core-ops.md#core-ops09)
+- [ ] **O** `CORE-OPS.10` Status page for clients - [criteria](./criteria/core-ops.md#core-ops10)
+- [ ] **O** `CORE-OPS.11` Automated checks of key journeys in production - [criteria](./criteria/core-ops.md#core-ops11)
+- [ ] **O** `CORE-OPS.12` Disaster-recovery rehearsal (billable SOW add-on when contracted) - [criteria](./criteria/core-ops.md#core-ops12)
 
 ---
 
