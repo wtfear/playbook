@@ -49,7 +49,7 @@ related_documents:
 | `03-delivery-lifecycle/09-release-readiness-and-deployment.md` | Sec 2: Release gate, migration, rollback | `CORE-RLS`, `MOD-DB` |
 | `03-delivery-lifecycle/10-handover-and-support-transition.md` | Sec 2: Docs, transfer, credential rotation | `CORE-DOC`, `CORE-MNT` |
 | `03-delivery-lifecycle/11-operation-maintenance-and-technical-closure.md` | Sec 2–5: Maintenance, monitoring, DR | `CORE-OPS`, `CORE-MNT` |
-| `03-delivery-lifecycle/12-retirement-and-client-exit.md` | Sec 2–5: Exit gates, export, revocation | `CORE-MNT`, `MOD-DB` |
+| `03-delivery-lifecycle/12-retirement-and-client-exit.md` | Sec 2–5: Exit gates, export, revocation | `CORE-MNT`, `MOD-DB`, [`overlays/client-exit.md`](./overlays/client-exit.md) (`OVR-EXT`) |
 | `04-engineering-standards/architecture-and-technical-decisions.md` | Sec 2: C4, ADRs, build-vs-buy | `CORE-ARC`, `CORE-EST` |
 | `04-engineering-standards/system-architecture-styles-and-patterns.md` | Sec 2: Modular monolith, stateless, queues | `CORE-ARC` |
 | `04-engineering-standards/ux-ui-and-accessibility.md` | Sec 2: WCAG 2.2 AA, contrast, keyboard | `WEB-UX` |
@@ -73,7 +73,7 @@ related_documents:
 | `04-engineering-standards/rag-and-retrieval-systems.md` | Sec 2: Chunking, tenant vector isolation, evals | `MOD-AI` |
 | `04-engineering-standards/llmops-and-model-governance.md` | Sec 2: Prompt versioning, gateway, spend caps | `MOD-AI` |
 | `04-engineering-standards/client-constraints-and-enterprise-access.md` | Sec 2: Least privilege, offboarding, vaults | `CORE-SEC`, `CORE-MNT` |
-| `05-engagement-patterns/*.md` | Situational tailoring | Applied across `CORE` via `project-risk-and-tailoring.md` |
+| `05-engagement-patterns/*.md` | Situational tailoring & overlays | [`overlays/hotfix.md`](./overlays/hotfix.md) (`OVR-HFX`), [`overlays/prototype.md`](./overlays/prototype.md) (`OVR-PRO`), [`overlays/takeover.md`](./overlays/takeover.md) (`OVR-TKV`), & `CORE` Risk Tiers |
 | `06-engineering-improvement/*.md` | Retrospectives, debt, reuse | `CORE-MNT` (`CORE-MNT.10`) |
 
 ---

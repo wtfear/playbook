@@ -29,6 +29,7 @@ related_documents:
 - [`type-ai-applications-and-agents.md`](./type-ai-applications-and-agents.md) — Type: AI Applications and Agents (`AIA-SCP`–`AIA-HND`, unified 44 criteria entries covering `AIA-EVL`, `AIA-TLS`, `AIA-INJ`, `AIA-ARC`, `AIA-RAG`, and `AIA-OBS.01`)
 - [`type-backend-and-apis.md`](./type-backend-and-apis.md) — Type: Backend and APIs (`BAPI-CNT`–`BAPI-OPS`, all 35 items 1-to-1)
 - [`mobile-sec.md`](./mobile-sec.md), [`mobile-prv.md`](./mobile-prv.md), [`mobile-rel.md`](./mobile-rel.md) — Type: Mobile Applications (`MOB-SEC`, `MOB-PRV`, `MOB-REL` Pilot)
+- [`overlays.md`](./overlays.md) — Situational Overlays (`OVR-HFX`, `OVR-PRO`, `OVR-TKV`, `OVR-EXT`, all 58 items 1-to-1)
 - [`../testing/criteria/README.md`](../testing/criteria/README.md) — Core Testing (`CORE-T*`, all 12 parts, 71 entries)
 
 *(Remaining Core, Module, and Type criteria files will be added in Stage 3.)*
