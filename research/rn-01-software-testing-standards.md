@@ -6,8 +6,8 @@ status: proposed
 owner: null
 last_reviewed: null
 related_documents:
-  - "../categories/01-development-and-engineering/core-testing-checklist/README.md"
-  - "../categories/01-development-and-engineering/core-testing-checklist/testing-reference.md"
+  - "../categories/01-development-and-engineering/07-verification-checklists/testing/README.md"
+  - "../categories/01-development-and-engineering/07-verification-checklists/testing/testing-reference.md"
   - "../categories/01-development-and-engineering/04-engineering-standards/testing-and-quality-engineering.md"
   - "./rn-01-iso-25010-software-quality.md"
   - "./rn-01-owasp-llm-top-10.md"
@@ -50,4 +50,4 @@ How should our agency structure a complete, non-overlapping testing taxonomy and
 ## 4. Recommended Next Steps
 
 - Informs a decision; not policy.
-- Use this taxonomy as the reference basis for `categories/01-development-and-engineering/core-testing-checklist/`.
+- Use this taxonomy as the reference basis for `categories/01-development-and-engineering/07-verification-checklists/testing/`.
