@@ -41,27 +41,27 @@ Verifies that business goals, roles, explicit in/out-of-scope lists, testable re
 
 **Source playbooks:** [`02-discovery-and-requirements.md`](../03-delivery-lifecycle/02-discovery-and-requirements.md) (Sec 2), [`01-technical-intake-and-handoff.md`](../03-delivery-lifecycle/01-technical-intake-and-handoff.md) (Sec 2), [`validation-across-lifecycle.md`](../04-engineering-standards/validation-across-lifecycle.md) (Sec 1).
 
-- [ ] **M** `CORE-REQ.01` Business goal and success measures written in plain language
-- [ ] **M** `CORE-REQ.02` Users and roles identified, with their main journeys
-- [ ] **M** `CORE-REQ.03` Scope written as in-scope and out-of-scope lists, agreed with the client
-- [ ] **M** `CORE-REQ.04` Functional requirements listed as individual, testable items
-- [ ] **M** `CORE-REQ.05` Non-functional requirements stated: performance, security, accessibility, browser and device support, availability, SEO, languages
-- [ ] **M** `CORE-REQ.06` Acceptance criteria written for each major feature
-- [ ] **M** `CORE-REQ.07` Data to be collected or stored listed, with its sensitivity (personal, financial, confidential)
-- [ ] **M** `CORE-REQ.08` Third-party services and integrations the project needs listed
-- [ ] **M** `CORE-REQ.09` Content inventory: what content exists, who supplies it, and by when
-- [ ] **M** `CORE-REQ.10` Client-side dependencies listed (assets, access, approvals, content) with dates
-- [ ] **M** `CORE-REQ.11` Constraints recorded: budget, deadline, existing systems, hosting rules, brand rules
-- [ ] **M** `CORE-REQ.12` Assumptions written down and confirmed with the client; unconfirmed ones logged as risks
-- [ ] **M** `CORE-REQ.13` Priorities set (must / should / could) so cuts can be made when time runs short
-- [ ] **M** `CORE-REQ.14` Requirements reviewed with the client before the build, using wireframes or a prototype where helpful (early validation)
-- [ ] **M** `CORE-REQ.15` Change handling agreed: how new requests are recorded and who decides (Project Delivery owns the process)
-- [ ] **M** `CORE-REQ.16` "Definition of done" agreed for the project
-- [ ] **C:MIGRATION** `CORE-REQ.17` Existing site audited: URLs, content, integrations, traffic, ranking pages, forms, and what must be preserved
-- [ ] **C:PII** `CORE-REQ.18` Privacy and legal needs identified early; Legal decides the rules (consent, retention, cross-border data)
-- [ ] **O** `CORE-REQ.19` Each requirement traceable to the test that proves it
-- [ ] **O** `CORE-REQ.20` Competitor or reference sites reviewed for expected features
-- [ ] **O** `CORE-REQ.21` Success measures have a baseline (current traffic, conversion, load time) to compare against
+- [ ] **M** `CORE-REQ.01` Business goal and success measures written in plain language - [criteria](./criteria/core-req.md#core-req01)
+- [ ] **M** `CORE-REQ.02` Users and roles identified, with their main journeys - [criteria](./criteria/core-req.md#core-req02)
+- [ ] **M** `CORE-REQ.03` Scope written as in-scope and out-of-scope lists, agreed with the client - [criteria](./criteria/core-req.md#core-req03)
+- [ ] **M** `CORE-REQ.04` Functional requirements listed as individual, testable items - [criteria](./criteria/core-req.md#core-req04)
+- [ ] **M** `CORE-REQ.05` Non-functional requirements stated: performance, security, accessibility, browser and device support, availability, SEO, languages - [criteria](./criteria/core-req.md#core-req05)
+- [ ] **M** `CORE-REQ.06` Acceptance criteria written for each major feature - [criteria](./criteria/core-req.md#core-req06)
+- [ ] **M** `CORE-REQ.07` Data to be collected or stored listed, with its sensitivity (personal, financial, confidential) - [criteria](./criteria/core-req.md#core-req07)
+- [ ] **M** `CORE-REQ.08` Third-party services and integrations the project needs listed - [criteria](./criteria/core-req.md#core-req08)
+- [ ] **M** `CORE-REQ.09` Content inventory: what content exists, who supplies it, and by when - [criteria](./criteria/core-req.md#core-req09)
+- [ ] **M** `CORE-REQ.10` Client-side dependencies listed (assets, access, approvals, content) with dates - [criteria](./criteria/core-req.md#core-req10)
+- [ ] **M** `CORE-REQ.11` Constraints recorded: budget, deadline, existing systems, hosting rules, brand rules - [criteria](./criteria/core-req.md#core-req11)
+- [ ] **M** `CORE-REQ.12` Assumptions written down and confirmed with the client; unconfirmed ones logged as risks - [criteria](./criteria/core-req.md#core-req12)
+- [ ] **M** `CORE-REQ.13` Priorities set (must / should / could) so cuts can be made when time runs short - [criteria](./criteria/core-req.md#core-req13)
+- [ ] **M** `CORE-REQ.14` Requirements reviewed with the client before the build, using wireframes or a prototype where helpful (early validation) - [criteria](./criteria/core-req.md#core-req14)
+- [ ] **M** `CORE-REQ.15` Change handling agreed: how new requests are recorded and who decides (Project Delivery owns the process) - [criteria](./criteria/core-req.md#core-req15)
+- [ ] **M** `CORE-REQ.16` "Definition of done" agreed for the project - [criteria](./criteria/core-req.md#core-req16)
+- [ ] **C:MIGRATION** `CORE-REQ.17` Existing site audited: URLs, content, integrations, traffic, ranking pages, forms, and what must be preserved - [criteria](./criteria/core-req.md#core-req17)
+- [ ] **C:PII** `CORE-REQ.18` Privacy and legal needs identified early; Legal decides the rules (consent, retention, cross-border data) - [criteria](./criteria/core-req.md#core-req18)
+- [ ] **O** `CORE-REQ.19` Each requirement traceable to the test that proves it - [criteria](./criteria/core-req.md#core-req19)
+- [ ] **O** `CORE-REQ.20` Competitor or reference sites reviewed for expected features - [criteria](./criteria/core-req.md#core-req20)
+- [ ] **O** `CORE-REQ.21` Success measures have a baseline (current traffic, conversion, load time) to compare against - [criteria](./criteria/core-req.md#core-req21)
 
 ---
 
@@ -71,15 +71,15 @@ Verifies that technical risks are surfaced, unknowns are spiked, effort estimate
 
 **Source playbooks:** [`05-feasibility-estimation-and-planning.md`](../03-delivery-lifecycle/05-feasibility-estimation-and-planning.md) (Sec 2), [`prototypes-and-proofs-of-concept.md`](../05-engagement-patterns/prototypes-and-proofs-of-concept.md) (Sec 2).
 
-- [ ] **M** `CORE-EST.01` Technical risks and unknowns listed
-- [ ] **M** `CORE-EST.02` Uncertain parts proven with a small spike or prototype before committing
-- [ ] **M** `CORE-EST.03` Effort estimated as a range with stated assumptions, not a single number
-- [ ] **M** `CORE-EST.04` Third-party limits checked: API quotas, rate limits, plan restrictions, pricing
-- [ ] **M** `CORE-EST.05` Skills needed identified and gaps named (People and Operations handle staffing)
-- [ ] **M** `CORE-EST.06` Running costs of infrastructure and services estimated and passed to Finance and Sales
-- [ ] **M** `CORE-EST.07` Work split into milestones with technical dependencies visible
-- [ ] **O** `CORE-EST.08` Build-vs-buy compared for large components (CMS, auth, search, payments)
-- [ ] **O** `CORE-EST.09` Estimate compared with actuals from a similar past project
+- [ ] **M** `CORE-EST.01` Technical risks and unknowns listed - [criteria](./criteria/core-est.md#core-est01)
+- [ ] **M** `CORE-EST.02` Uncertain parts proven with a small spike or prototype before committing - [criteria](./criteria/core-est.md#core-est02)
+- [ ] **M** `CORE-EST.03` Effort estimated as a range with stated assumptions, not a single number - [criteria](./criteria/core-est.md#core-est03)
+- [ ] **M** `CORE-EST.04` Third-party limits checked: API quotas, rate limits, plan restrictions, pricing - [criteria](./criteria/core-est.md#core-est04)
+- [ ] **M** `CORE-EST.05` Skills needed identified and gaps named (People and Operations handle staffing) - [criteria](./criteria/core-est.md#core-est05)
+- [ ] **M** `CORE-EST.06` Running costs of infrastructure and services estimated and passed to Finance and Sales - [criteria](./criteria/core-est.md#core-est06)
+- [ ] **M** `CORE-EST.07` Work split into milestones with technical dependencies visible - [criteria](./criteria/core-est.md#core-est07)
+- [ ] **O** `CORE-EST.08` Build-vs-buy compared for large components (CMS, auth, search, payments) - [criteria](./criteria/core-est.md#core-est08)
+- [ ] **O** `CORE-EST.09` Estimate compared with actuals from a similar past project - [criteria](./criteria/core-est.md#core-est09)
 
 ---
 
@@ -89,21 +89,21 @@ Verifies right-sized architecture, recorded stack rationale, rendering/hosting c
 
 **Source playbooks:** [`architecture-and-technical-decisions.md`](../04-engineering-standards/architecture-and-technical-decisions.md) (Sec 2), [`system-architecture-styles-and-patterns.md`](../04-engineering-standards/system-architecture-styles-and-patterns.md) (Sec 2), [`04-experience-and-solution-design.md`](../03-delivery-lifecycle/04-experience-and-solution-design.md) (Sec 2).
 
-- [ ] **M** `CORE-ARC.01` Architecture is the simplest one that meets the requirements, with a one-line reason (right-sized)
-- [ ] **M** `CORE-ARC.02` Technology stack chosen and the reasons recorded in a decision note
-- [ ] **M** `CORE-ARC.03` Rendering approach chosen (static, server-rendered, client-rendered, or mixed), with SEO and performance effects considered
-- [ ] **M** `CORE-ARC.04` Hosting approach chosen and documented
-- [ ] **M** `CORE-ARC.05` Major components and their responsibilities described
-- [ ] **M** `CORE-ARC.06` Data model drafted and reviewed against the requirements
-- [ ] **M** `CORE-ARC.07` Authentication and authorization approach decided, if any
-- [ ] **M** `CORE-ARC.08` Third-party boundaries defined: what happens when each service is slow or down
-- [ ] **M** `CORE-ARC.09` Environments planned (development, staging, production)
-- [ ] **M** `CORE-ARC.10` The client's ability to maintain the result considered (skills, platform popularity, documentation)
-- [ ] **M** `CORE-ARC.11` Vendor lock-in and data export routes noted
-- [ ] **O** `CORE-ARC.12` Simple architecture diagram
-- [ ] **O** `CORE-ARC.13` Lightweight design review by a second person before the build
-- [ ] **O** `CORE-ARC.14` Reuse of an existing reference architecture or starter project
-- [ ] **O** `CORE-ARC.15` Expected growth noted, with the point where the design would need to change
+- [ ] **M** `CORE-ARC.01` Architecture is the simplest one that meets the requirements, with a one-line reason (right-sized) - [criteria](./criteria/core-arc.md#core-arc01)
+- [ ] **M** `CORE-ARC.02` Technology stack chosen and the reasons recorded in a decision note - [criteria](./criteria/core-arc.md#core-arc02)
+- [ ] **M** `CORE-ARC.03` Rendering approach chosen (static, server-rendered, client-rendered, or mixed), with SEO and performance effects considered - [criteria](./criteria/core-arc.md#core-arc03)
+- [ ] **M** `CORE-ARC.04` Hosting approach chosen and documented - [criteria](./criteria/core-arc.md#core-arc04)
+- [ ] **M** `CORE-ARC.05` Major components and their responsibilities described - [criteria](./criteria/core-arc.md#core-arc05)
+- [ ] **M** `CORE-ARC.06` Data model drafted and reviewed against the requirements - [criteria](./criteria/core-arc.md#core-arc06)
+- [ ] **M** `CORE-ARC.07` Authentication and authorization approach decided, if any - [criteria](./criteria/core-arc.md#core-arc07)
+- [ ] **M** `CORE-ARC.08` Third-party boundaries defined: what happens when each service is slow or down - [criteria](./criteria/core-arc.md#core-arc08)
+- [ ] **M** `CORE-ARC.09` Environments planned (development, staging, production) - [criteria](./criteria/core-arc.md#core-arc09)
+- [ ] **M** `CORE-ARC.10` The client's ability to maintain the result considered (skills, platform popularity, documentation) - [criteria](./criteria/core-arc.md#core-arc10)
+- [ ] **M** `CORE-ARC.11` Vendor lock-in and data export routes noted - [criteria](./criteria/core-arc.md#core-arc11)
+- [ ] **O** `CORE-ARC.12` Simple architecture diagram - [criteria](./criteria/core-arc.md#core-arc12)
+- [ ] **O** `CORE-ARC.13` Lightweight design review by a second person before the build - [criteria](./criteria/core-arc.md#core-arc13)
+- [ ] **O** `CORE-ARC.14` Reuse of an existing reference architecture or starter project - [criteria](./criteria/core-arc.md#core-arc14)
+- [ ] **O** `CORE-ARC.15` Expected growth noted, with the point where the design would need to change - [criteria](./criteria/core-arc.md#core-arc15)
 
 ---
 
@@ -142,18 +142,18 @@ Verifies that all untrusted input channels are identified, validated server-side
 
 **Source playbooks:** [`validation-across-lifecycle.md`](../04-engineering-standards/validation-across-lifecycle.md) (Sec 2–5), [`security-and-privacy-engineering.md`](../04-engineering-standards/security-and-privacy-engineering.md) (Sec 2).
 
-- [ ] **M** `CORE-VAL.01` Every input channel identified (forms, URL parameters, headers, cookies, uploads, API bodies, webhooks, imports)
-- [ ] **M** `CORE-VAL.02` Server-side validation on every input: type, length, format, allowed values, using allow-lists where possible
-- [ ] **M** `CORE-VAL.03` Client-side validation treated as a convenience only
-- [ ] **M** `CORE-VAL.04` Validation failures return clear messages without exposing internals
-- [ ] **M** `CORE-VAL.05` Spam and abuse controls on public forms (honeypot, rate limit, CAPTCHA, or similar)
-- [ ] **M** `CORE-VAL.06` User values never concatenated into SQL, shell commands, file paths, or HTML
-- [ ] **M** `CORE-VAL.07` User-supplied file names and paths cannot escape the intended folder (path traversal)
-- [ ] **M** `CORE-VAL.08` Redirect targets taken from user input restricted to approved destinations (open redirect)
-- [ ] **M** `CORE-VAL.09` Inputs normalised (trimmed, Unicode handled, email and phone checks allow valid international formats)
-- [ ] **O** `CORE-VAL.10` Shared schema validation used on both front end and back end
-- [ ] **O** `CORE-VAL.11` Rich text or Markdown handled with a vetted sanitiser
-- [ ] **O** `CORE-VAL.12` Negative-case or fuzz tests for key forms
+- [ ] **M** `CORE-VAL.01` Every input channel identified (forms, URL parameters, headers, cookies, uploads, API bodies, webhooks, imports) - [criteria](./criteria/core-val.md#core-val01)
+- [ ] **M** `CORE-VAL.02` Server-side validation on every input: type, length, format, allowed values, using allow-lists where possible - [criteria](./criteria/core-val.md#core-val02)
+- [ ] **M** `CORE-VAL.03` Client-side validation treated as a convenience only - [criteria](./criteria/core-val.md#core-val03)
+- [ ] **M** `CORE-VAL.04` Validation failures return clear messages without exposing internals - [criteria](./criteria/core-val.md#core-val04)
+- [ ] **M** `CORE-VAL.05` Spam and abuse controls on public forms (honeypot, rate limit, CAPTCHA, or similar) - [criteria](./criteria/core-val.md#core-val05)
+- [ ] **M** `CORE-VAL.06` User values never concatenated into SQL, shell commands, file paths, or HTML - [criteria](./criteria/core-val.md#core-val06)
+- [ ] **M** `CORE-VAL.07` User-supplied file names and paths cannot escape the intended folder (path traversal) - [criteria](./criteria/core-val.md#core-val07)
+- [ ] **M** `CORE-VAL.08` Redirect targets taken from user input restricted to approved destinations (open redirect) - [criteria](./criteria/core-val.md#core-val08)
+- [ ] **M** `CORE-VAL.09` Inputs normalised (trimmed, Unicode handled, email and phone checks allow valid international formats) - [criteria](./criteria/core-val.md#core-val09)
+- [ ] **O** `CORE-VAL.10` Shared schema validation used on both front end and back end - [criteria](./criteria/core-val.md#core-val10)
+- [ ] **O** `CORE-VAL.11` Rich text or Markdown handled with a vetted sanitiser - [criteria](./criteria/core-val.md#core-val11)
+- [ ] **O** `CORE-VAL.12` Negative-case or fuzz tests for key forms - [criteria](./criteria/core-val.md#core-val12)
 
 ---
 
