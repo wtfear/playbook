@@ -27,6 +27,6 @@ Verifies tenant isolation across database queries, object storage, caches, vecto
 
 **Source playbooks:** [`data-databases-and-test-data.md`](../../04-engineering-standards/data-databases-and-test-data.md) (Sec 2 & 5), [`rag-and-retrieval-systems.md`](../../04-engineering-standards/rag-and-retrieval-systems.md) (Sec 2).
 
-- [ ] **C:MULTITENANT** `MOD-MTN.01` Tenant isolation designed (data, files, caches, logs)
-- [ ] **C:MULTITENANT** `MOD-MTN.02` Tenant separation enforced and tested (no cross-tenant reads or writes)
-- [ ] **C:MULTITENANT** `MOD-MTN.03` Cross-tenant access tests
+- [ ] **C:MULTITENANT** `MOD-MTN.01` Tenant isolation designed (data, files, caches, logs) - [criteria](../criteria/mod-mtn.md#mod-mtn01)
+- [ ] **C:MULTITENANT** `MOD-MTN.02` Tenant separation enforced and tested (no cross-tenant reads or writes) - [criteria](../criteria/mod-mtn.md#mod-mtn02)
+- [ ] **C:MULTITENANT** `MOD-MTN.03` Cross-tenant access tests - [criteria](../criteria/mod-mtn.md#mod-mtn03)

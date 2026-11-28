@@ -27,11 +27,11 @@ Verifies externalized copy, UTF-8 encoding, locale formatting, language switchin
 
 **Source playbooks:** [`api-and-integration-engineering.md`](../../04-engineering-standards/api-and-integration-engineering.md) (Sec 3, "Foreign Clients & Localizations"); `GAP: repo is silent` on i18n routing/translation workflows (logged in [`coverage-gap-register.md`](../../coverage-gap-register.md) GAP-24).
 
-- [ ] **C:MULTILANG** `MOD-I18N.01` Text kept out of the code so it can be translated; layout tolerates longer text
-- [ ] **C:MULTILANG** `MOD-I18N.02` UTF-8 used throughout (pages, database, emails)
-- [ ] **C:MULTILANG** `MOD-I18N.03` Dates, numbers, and currency formatted per locale; time zones handled correctly
-- [ ] **C:MULTILANG** `MOD-I18N.04` Language switcher and a fallback when a translation is missing
-- [ ] **C:MULTILANG** `MOD-I18N.05` Translation workflow agreed: who provides and reviews translations
-- [ ] **C:MULTILANG** `MOD-I18N.06` Currency conversion and rounding rules agreed with the client (Finance decides the rules)
-- [ ] **O** `MOD-I18N.07` Right-to-left layout support
-- [ ] **O** `MOD-I18N.08` Region-specific content, pricing, or legal pages
+- [ ] **C:MULTILANG** `MOD-I18N.01` Text kept out of the code so it can be translated; layout tolerates longer text - [criteria](../criteria/mod-i18n.md#mod-i18n01)
+- [ ] **C:MULTILANG** `MOD-I18N.02` UTF-8 used throughout (pages, database, emails) - [criteria](../criteria/mod-i18n.md#mod-i18n02)
+- [ ] **C:MULTILANG** `MOD-I18N.03` Dates, numbers, and currency formatted per locale; time zones handled correctly - [criteria](../criteria/mod-i18n.md#mod-i18n03)
+- [ ] **C:MULTILANG** `MOD-I18N.04` Language switcher and a fallback when a translation is missing - [criteria](../criteria/mod-i18n.md#mod-i18n04)
+- [ ] **C:MULTILANG** `MOD-I18N.05` Translation workflow agreed: who provides and reviews translations - [criteria](../criteria/mod-i18n.md#mod-i18n05)
+- [ ] **C:MULTILANG** `MOD-I18N.06` Currency conversion and rounding rules agreed with the client (Finance decides the rules) - [criteria](../criteria/mod-i18n.md#mod-i18n06)
+- [ ] **O** `MOD-I18N.07` Right-to-left layout support - [criteria](../criteria/mod-i18n.md#mod-i18n07)
+- [ ] **O** `MOD-I18N.08` Region-specific content, pricing, or legal pages - [criteria](../criteria/mod-i18n.md#mod-i18n08)
