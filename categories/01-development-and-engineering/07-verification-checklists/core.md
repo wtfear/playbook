@@ -163,17 +163,17 @@ Verifies friendly error pages, secret-free diagnostic logging, safe form failure
 
 **Source playbooks:** [`reliability-and-resilience.md`](../04-engineering-standards/reliability-and-resilience.md) (Sec 2–4), [`observability-and-operational-readiness.md`](../04-engineering-standards/observability-and-operational-readiness.md) (Sec 2).
 
-- [ ] **M** `CORE-REL.01` Friendly 404 and 500 pages; no raw errors shown
-- [ ] **M** `CORE-REL.02` Errors logged with enough context to diagnose, and no secrets
-- [ ] **M** `CORE-REL.03` Form submissions fail safely: the user sees what happened and data is not silently lost
-- [ ] **M** `CORE-REL.04` Behaviour defined for when a third-party service is down (retry, queue, degrade, or message)
-- [ ] **M** `CORE-REL.05` Retries use backoff and a limit; no infinite loops
-- [ ] **M** `CORE-REL.06` Operations that can repeat (payments, webhooks, emails) are safe to repeat (idempotent)
-- [ ] **M** `CORE-REL.07` Background jobs have failure handling and visibility (alert or dead-letter queue)
-- [ ] **O** `CORE-REL.08` Maintenance-mode page
-- [ ] **O** `CORE-REL.09` Fallbacks or circuit breakers for key dependencies
-- [ ] **O** `CORE-REL.10` Failure drill in staging (switch off a dependency and observe)
-- [ ] **O** `CORE-REL.11` Reduced-function behaviour when offline
+- [ ] **M** `CORE-REL.01` Friendly 404 and 500 pages; no raw errors shown - [criteria](./criteria/core-rel.md#core-rel01)
+- [ ] **M** `CORE-REL.02` Errors logged with enough context to diagnose, and no secrets - [criteria](./criteria/core-rel.md#core-rel02)
+- [ ] **M** `CORE-REL.03` Form submissions fail safely: the user sees what happened and data is not silently lost - [criteria](./criteria/core-rel.md#core-rel03)
+- [ ] **M** `CORE-REL.04` Behaviour defined for when a third-party service is down (retry, queue, degrade, or message) - [criteria](./criteria/core-rel.md#core-rel04)
+- [ ] **M** `CORE-REL.05` Retries use backoff and a limit; no infinite loops - [criteria](./criteria/core-rel.md#core-rel05)
+- [ ] **M** `CORE-REL.06` Operations that can repeat (payments, webhooks, emails) are safe to repeat (idempotent) - [criteria](./criteria/core-rel.md#core-rel06)
+- [ ] **M** `CORE-REL.07` Background jobs have failure handling and visibility (alert or dead-letter queue) - [criteria](./criteria/core-rel.md#core-rel07)
+- [ ] **O** `CORE-REL.08` Maintenance-mode page - [criteria](./criteria/core-rel.md#core-rel08)
+- [ ] **O** `CORE-REL.09` Fallbacks or circuit breakers for key dependencies - [criteria](./criteria/core-rel.md#core-rel09)
+- [ ] **O** `CORE-REL.10` Failure drill in staging (switch off a dependency and observe) - [criteria](./criteria/core-rel.md#core-rel10)
+- [ ] **O** `CORE-REL.11` Reduced-function behaviour when offline - [criteria](./criteria/core-rel.md#core-rel11)
 
 ---
 
@@ -183,19 +183,19 @@ Verifies recorded account ownership, MFA-protected registrar/DNS custody, docume
 
 **Source playbooks:** [`cloud-and-platform-engineering.md`](../02-service-specialties/cloud-and-platform-engineering.md) (Sec 2), [`api-and-integration-engineering.md`](../04-engineering-standards/api-and-integration-engineering.md) (Sec 2), [`open-questions.md`](../open-questions.md) (`ENG-Q02`, `ENG-Q09`).
 
-- [ ] **M** `CORE-HST.01` Ownership recorded for the domain, DNS, hosting, and each third-party account (client-owned or agency-owned)
-- [ ] **M** `CORE-HST.02` Registrar and DNS logins held by the right owner, with strong passwords and MFA
-- [ ] **M** `CORE-HST.03` DNS records documented (A, AAAA, CNAME, MX, TXT)
-- [ ] **M** `CORE-HST.04` TLS certificate valid and auto-renewing, with an alert if renewal fails
-- [ ] **M** `CORE-HST.05` HTTP to HTTPS redirect and one canonical host
-- [ ] **M** `CORE-HST.06` Email-related DNS records correct if the domain sends or receives email
-- [ ] **M** `CORE-HST.07` Domain and certificate expiry dates tracked
-- [ ] **M** `CORE-HST.08` Hosting sized for expected traffic, with known limits and costs
-- [ ] **M** `CORE-HST.09` Hosting region considered for latency and data-location rules
-- [ ] **C:MIGRATION** `CORE-HST.10` DNS TTL lowered before cutover, and the old host kept until the switch is proven
-- [ ] **O** `CORE-HST.11` CDN and DDoS protection
-- [ ] **O** `CORE-HST.12` Infrastructure defined as code
-- [ ] **O** `CORE-HST.13` Staging protected by a password
+- [ ] **M** `CORE-HST.01` Ownership recorded for the domain, DNS, hosting, and each third-party account (client-owned or agency-owned) - [criteria](./criteria/core-hst.md#core-hst01)
+- [ ] **M** `CORE-HST.02` Registrar and DNS logins held by the right owner, with strong passwords and MFA - [criteria](./criteria/core-hst.md#core-hst02)
+- [ ] **M** `CORE-HST.03` DNS records documented (A, AAAA, CNAME, MX, TXT) - [criteria](./criteria/core-hst.md#core-hst03)
+- [ ] **M** `CORE-HST.04` TLS certificate valid and auto-renewing, with an alert if renewal fails - [criteria](./criteria/core-hst.md#core-hst04)
+- [ ] **M** `CORE-HST.05` HTTP to HTTPS redirect and one canonical host - [criteria](./criteria/core-hst.md#core-hst05)
+- [ ] **M** `CORE-HST.06` Email-related DNS records correct if the domain sends or receives email - [criteria](./criteria/core-hst.md#core-hst06)
+- [ ] **M** `CORE-HST.07` Domain and certificate expiry dates tracked - [criteria](./criteria/core-hst.md#core-hst07)
+- [ ] **M** `CORE-HST.08` Hosting sized for expected traffic, with known limits and costs - [criteria](./criteria/core-hst.md#core-hst08)
+- [ ] **M** `CORE-HST.09` Hosting region considered for latency and data-location rules - [criteria](./criteria/core-hst.md#core-hst09)
+- [ ] **C:MIGRATION** `CORE-HST.10` DNS TTL lowered before cutover, and the old host kept until the switch is proven - [criteria](./criteria/core-hst.md#core-hst10)
+- [ ] **O** `CORE-HST.11` CDN and DDoS protection - [criteria](./criteria/core-hst.md#core-hst11)
+- [ ] **O** `CORE-HST.12` Infrastructure defined as code - [criteria](./criteria/core-hst.md#core-hst12)
+- [ ] **O** `CORE-HST.13` Staging protected by a password - [criteria](./criteria/core-hst.md#core-hst13)
 
 ---
 
@@ -205,22 +205,22 @@ Verifies environment separation and parity, Git version control and setup README
 
 **Source playbooks:** [`source-control-and-change-integration.md`](../04-engineering-standards/source-control-and-change-integration.md) (Sec 2), [`environments-configuration-and-secrets.md`](../04-engineering-standards/environments-configuration-and-secrets.md) (Sec 2), [`dependencies-and-software-supply-chain.md`](../04-engineering-standards/dependencies-and-software-supply-chain.md) (Sec 2), [`code-quality-and-review.md`](../04-engineering-standards/code-quality-and-review.md) (Sec 2).
 
-- [ ] **M** `CORE-ENV.01` Separate development, staging, and production environments
-- [ ] **M** `CORE-ENV.02` Production differs from staging only by configuration
-- [ ] **M** `CORE-ENV.03` All code in version control, with a README that explains setup
-- [ ] **M** `CORE-ENV.04` Secrets held in environment variables or a secret manager; .env files and keys never committed
-- [ ] **M** `CORE-ENV.05` Repository history scanned for secrets before handover
-- [ ] **M** `CORE-ENV.06` Individual access for each person, no shared logins, and access removed when people leave
-- [ ] **M** `CORE-ENV.07` Dependency versions locked (lockfile committed)
-- [ ] **M** `CORE-ENV.08` Dependencies reviewed for licence and maintenance status; unneeded ones removed
-- [ ] **M** `CORE-ENV.09` Reproducible build: a clean checkout builds and runs from the README steps
-- [ ] **M** `CORE-ENV.10` Every change reviewed before reaching production (a second person, or a self-review checklist when working alone)
-- [ ] **M** `CORE-ENV.11` Repository ownership decided, with the client's access or transfer plan recorded
-- [ ] **O** `CORE-ENV.12` Automated checks on every change (lint, tests, build)
-- [ ] **O** `CORE-ENV.13` Branch protection
-- [ ] **O** `CORE-ENV.14` Automated dependency update tool
-- [ ] **O** `CORE-ENV.15` Pre-commit hooks for secrets and formatting
-- [ ] **O** `CORE-ENV.16` Preview deployments for each change
+- [ ] **M** `CORE-ENV.01` Separate development, staging, and production environments - [criteria](./criteria/core-env.md#core-env01)
+- [ ] **M** `CORE-ENV.02` Production differs from staging only by configuration - [criteria](./criteria/core-env.md#core-env02)
+- [ ] **M** `CORE-ENV.03` All code in version control, with a README that explains setup - [criteria](./criteria/core-env.md#core-env03)
+- [ ] **M** `CORE-ENV.04` Secrets held in environment variables or a secret manager; .env files and keys never committed - [criteria](./criteria/core-env.md#core-env04)
+- [ ] **M** `CORE-ENV.05` Repository history scanned for secrets before handover - [criteria](./criteria/core-env.md#core-env05)
+- [ ] **M** `CORE-ENV.06` Individual access for each person, no shared logins, and access removed when people leave - [criteria](./criteria/core-env.md#core-env06)
+- [ ] **M** `CORE-ENV.07` Dependency versions locked (lockfile committed) - [criteria](./criteria/core-env.md#core-env07)
+- [ ] **M** `CORE-ENV.08` Dependencies reviewed for licence and maintenance status; unneeded ones removed - [criteria](./criteria/core-env.md#core-env08)
+- [ ] **M** `CORE-ENV.09` Reproducible build: a clean checkout builds and runs from the README steps - [criteria](./criteria/core-env.md#core-env09)
+- [ ] **M** `CORE-ENV.10` Every change reviewed before reaching production (a second person, or a self-review checklist when working alone) - [criteria](./criteria/core-env.md#core-env10)
+- [ ] **M** `CORE-ENV.11` Repository ownership decided, with the client's access or transfer plan recorded - [criteria](./criteria/core-env.md#core-env11)
+- [ ] **O** `CORE-ENV.12` Automated checks on every change (lint, tests, build) - [criteria](./criteria/core-env.md#core-env12)
+- [ ] **O** `CORE-ENV.13` Branch protection - [criteria](./criteria/core-env.md#core-env13)
+- [ ] **O** `CORE-ENV.14` Automated dependency update tool - [criteria](./criteria/core-env.md#core-env14)
+- [ ] **O** `CORE-ENV.15` Pre-commit hooks for secrets and formatting - [criteria](./criteria/core-env.md#core-env15)
+- [ ] **O** `CORE-ENV.16` Preview deployments for each change - [criteria](./criteria/core-env.md#core-env16)
 
 ---
 
