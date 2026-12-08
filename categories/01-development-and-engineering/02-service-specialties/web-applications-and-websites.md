@@ -10,6 +10,7 @@ related_documents:
   - "../03-delivery-lifecycle/README.md"
   - "../04-engineering-standards/ux-ui-and-accessibility.md"
   - "../04-engineering-standards/performance-and-capacity.md"
+  - "../08-web-development-handbook/README.md"
   - "../../12-legal-security-and-risk-management/README.md"
 ---
 

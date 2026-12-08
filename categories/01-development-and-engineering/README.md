@@ -223,6 +223,9 @@ All technical standards in Category 01 must be grounded in these four operationa
 
 └── 07-verification-checklists/         # Layered verification checklists (Core, Modules, Types) + criteria
     └── README.md
+
+└── 08-web-development-handbook/        # Standalone 20-folder linear Web Development Handbook (384 verifiable items)
+    └── README.md
 ```
 
 > [!NOTE]
@@ -263,4 +266,5 @@ To maintain credibility and prevent operational bloat, practices progress throug
 - **Check Progress & Priorities:** Review [`development-roadmap.md`](./development-roadmap.md) to see active drafting priorities.
 - **Review Open Technical Decisions:** Read [`open-questions.md`](./open-questions.md) to inspect pending architectural trade-offs.
 - **Verification Checklists:** Use the three-layer verification checklist system in [`07-verification-checklists/`](./07-verification-checklists/README.md) (`core.md`, `modules/`, `types/`).
+- **Web Development Handbook:** Use the linear 20-folder Web Development Handbook (`384` verifiable items) in [`08-web-development-handbook/`](./08-web-development-handbook/README.md).
 - **Inspect Validated Evidence:** Read [`../../research/01-development-and-engineering/evidence-register.md`](../../research/01-development-and-engineering/evidence-register.md) to review primary reference standards.
